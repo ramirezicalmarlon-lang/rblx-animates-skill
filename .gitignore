@@ -10,3 +10,5 @@ frames_lo/
 *.blend1
 kit/assets/music/*
 !kit/assets/music/README.md
+__pycache__/
+*.pyc

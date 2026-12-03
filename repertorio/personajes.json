@@ -1,0 +1,13 @@
+{
+  "_doc": "Ficha de cada personaje: cuerpo 3D del kit (role de kit/rbx/cast.py), recoloreado por material (clave = trozo del nombre del material, valor = color), objetos a ocultar, color de su etiqueta y su voz (id en voces_qwen.json). Para un personaje nuevo: copia una ficha, cambia colores y añade su voz en voces_qwen.json + gen_voces.py. 'escala' = estatura relativa (1 = niño de 12).",
+  "rai": {"nombre": "Rai", "role": "host", "colores": {"harry_jacket": "#d93a3a", "harry_rib": "#a82424", "harry_snap": "#d93a3a", "hair_harry": "#2a1a12"}, "ocultar": ["patch", "_snap"], "etiqueta": "#ff5a5a", "voz": "rai"},
+  "ale": {"nombre": "Ale", "role": "bestie", "colores": {"ty_navy2": "#1f6fb4", "ty_navy": "#2f8fe0"}, "ocultar": ["_board"], "etiqueta": "#4dabff", "voz": "ale"},
+  "luna": {"nombre": "Luna", "role": "crush", "colores": {}, "ocultar": [], "etiqueta": "#ff7ab6", "voz": "luna"},
+  "vale": {"nombre": "Vale", "role": "crush", "colores": {"luna_shirt": "#b48cf0", "luna_skirt": "#6b3fb8", "luna_pleat": "#6b3fb8", "luna_denim": "#6b3fb8", "hair_luna": "#e0a040"}, "ocultar": [], "etiqueta": "#a070ff", "voz": "vale", "escala": 0.86},
+  "tono": {"nombre": "Toño", "role": "bestie", "colores": {"ty_navy2": "#2c7d39", "ty_navy": "#3faa4f", "hair_tyler": "#1a1410"}, "ocultar": ["_board"], "etiqueta": "#3fbf55", "voz": "tono", "escala": 0.93},
+  "mama": {"nombre": "Mamá Rosa", "role": "mom", "colores": {}, "ocultar": ["coffee", "mug"], "etiqueta": "#2fb5a8", "voz": "mama", "escala": 1.04},
+  "papa": {"nombre": "Papá Ricardo", "role": "dad", "colores": {}, "ocultar": [], "etiqueta": "#d9762b", "voz": "papa", "escala": 1.06},
+  "abuelo": {"nombre": "Abuelo Otto", "role": "grandpa", "colores": {}, "ocultar": [], "etiqueta": "#8a6a52", "voz": "abuelo", "escala": 0.97},
+  "abuela": {"nombre": "Abuela Perla", "role": "grandma", "colores": {}, "ocultar": ["needle", "yarn"], "etiqueta": "#b07cd8", "voz": "abuela", "escala": 0.95},
+  "alcalde": {"nombre": "Alcalde Bigotes", "role": "mayor", "colores": {}, "ocultar": [], "etiqueta": "#d4a017", "voz": "alcalde", "escala": 1.08}
+}
