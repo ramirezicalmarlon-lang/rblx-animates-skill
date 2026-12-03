@@ -22,6 +22,8 @@ Usa el estudio de `estudio/` (lee `estudio/README.md`). Flujo:
    - Revisa cada línea marcada con `REVISAR` y vuelve a generar esa voz si hace falta.
    - Mira `~/estudio_trabajo/<slug>/stills_tira.png` y corrige el encuadre o las poses si algo se ve mal: caras
      tapadas, personajes fuera de cuadro, colores repetidos.
+   - Revisa la medición de pies que imprime. Si un beat pasa de ~1,5 cm/cuadro de media, o un pie se hunde más
+     de ~10 cm, corrige ese movimiento con `estudio/andar.py`.
 4. **Render completo en segundo plano.**
    `nohup python3 estudio/hacer_video.py estudio/guiones/<slug>.json > ~/estudio_trabajo/<slug>/hacer.log 2>&1 &`
    - Dile al usuario cuánto tardará: ~10 s por cuadro a `--pct 50`, 30 cuadros por segundo de video.

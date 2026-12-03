@@ -7,7 +7,7 @@ español, música, efectos de sonido y subtítulos. Todo con herramientas gratui
 |---|---|---|
 | Voces | Qwen3-TTS (voz fija por personaje, mejor de 3 tomas según Whisper) | 15–40 s por diálogo |
 | Plan | `plan.py`: tiempos, cámaras, subtítulos, efectos | instantáneo |
-| Fotos de control | Blender (`escena.py stills`) | ~2 min |
+| Fotos de control | Blender (`escena.py stills`) + medición de pies (`qa`) | ~3 min |
 | Música | pista del repertorio, o MusicGen vía HyperFrames | 0–3 min |
 | Animación | Blender (bpy 5.3, EEVEE) | ~7–10 s por cuadro → 20 s de video ≈ 1–1,5 h |
 | Montaje | HyperFrames: textos animados + voces + música con ducking + efectos | ~1,5 min |
@@ -65,6 +65,24 @@ tras un diálogo, por defecto 0,35), `tempo` (velocidad de la voz, p. ej. 1.1).
 **Gestos:** `saludar`, `senalar`, `encoger`, `punos`, `pensar`, `manos_cabeza`, `cruzar`, `animar`, `ninguno`.
 
 Guía de duración: cada diálogo dura ~1,5–2,5 s. Un video de 15–25 s suele tener 4–7 diálogos.
+
+## Movimiento natural (`andar.py`)
+
+Los personajes no patinan: en cada cuadro se calcula el ángulo de las piernas a partir de la distancia recorrida,
+así que el pie que apoya queda clavado al suelo.
+- **Caminar / trotar / correr:** el paso se ajusta a la velocidad, con arranque y frenada suaves. El pie en el aire
+  sigue un arco (cinemática inversa de cadera y rodilla) que despeja la punta, y toca el suelo con velocidad cero.
+  Brazos contrarios a las piernas, cabeza estable.
+- **Girar en el sitio:** dos pasitos que pivotan sobre un pie mientras el otro se levanta. La cabeza mira primero.
+- **Saltar / saltito:** sentadilla con cadera atrás y pies planos, despegue, piernas recogidas en el aire y
+  aterrizaje amortiguado.
+- **Poses sostenidas:** entre dos acciones alejadas la pose se mantiene, sin derivas lentas.
+- **Control de calidad:** `escena.py <plan> qa` mide cuánto patina (cm por cuadro) y cuánto se hunde cada pie, por
+  personaje y beat. `hacer_video.py` lo corre tras las fotos de control. Valores buenos: < 1,5 cm/cuadro de media.
+
+Si añades una acción con desplazamiento, usa `andar.andar`, `andar.girar`, `andar.salto` o `andar.saltito`, no
+`ch.walk` ni `acting.jump` (esos patinan o meten los pies en el suelo). El torso de estos muñecos es la cadera:
+girarlo o inclinarlo mueve también las piernas (`andar` ya lo compensa).
 
 ## Personajes, voces, música y efectos
 

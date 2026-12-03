@@ -16,7 +16,7 @@ X = {r: (i - (n - 1) / 2) * SP for i, r in enumerate(R)}
 REST = {r: (0 if abs(X[r]) < 0.1 else (55 if X[r] < 0 else -55)) for r in R}
 H = 4.3   # altura de la cara
 
-DUR = {"entran": 3.4, "ve": 0.95, "reacciona": 1.2, "chocan_manos": 1.7, "salta": 1.1, "celebran": 3.9,
+DUR = {"entran": 3.4, "ve": 0.95, "reacciona": 1.2, "chocan_manos": 2.5, "salta": 1.1, "celebran": 3.9,
        "se_van": 2.6, "pausa": 0.8}
 
 # efectos por accion: (desfase, archivo en repertorio/sonidos, volumen, duracion max | None, inicio en el archivo)

@@ -5,6 +5,7 @@ Pasos:
   voces   Qwen3-TTS, mejor de N tomas segun Whisper           (~15-40 s por dialogo)
   plan    linea de tiempo, camaras, subtitulos, efectos       (instantaneo)
   stills  fotos de control de cada beat en <trabajo>/stills    (~15 s cada una)  <- REVISALAS antes de seguir
+          + QA de pies: cuanto patina o se hunde cada pie, por personaje y beat (~1 min)
   musica  pista del repertorio o MusicGen nueva               (0-3 min)
   render  animacion completa en Blender                        (~10 s por cuadro sin GPU: 20 s de video ~ 1,5 h)
   montaje HyperFrames: textos + voces + musica + efectos       (~1,5 min) -> videos/<slug>.mp4
@@ -51,6 +52,9 @@ fs={st!r}; ims=[Image.open(f).resize((216,384)) for f in fs]
 Wd=Image.new('RGB',(216*len(ims),384)); [Wd.paste(im,(i*216,0)) for i,im in enumerate(ims)]; Wd.save({os.path.join(W, 'stills_tira.png')!r})"""
         subprocess.run([C.BPY, "-c", from_bpy], check=True)
         print("tira de control:", os.path.join(W, "stills_tira.png"))
+        qa = subprocess.run([C.BPY, "escena.py", plan_p, "qa"], cwd=HERE, capture_output=True, text=True).stdout
+        print("pies (deberia quedar < 1,5 cm/cuadro de media):")
+        print("\n".join(l for l in qa.splitlines() if l.strip().startswith(("pies", "TOTAL"))))
     elif p == "musica":
         run([sys.executable, "musica.py", plan_p])
     elif p == "render":

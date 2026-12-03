@@ -1,7 +1,9 @@
 """Paso 3 - Animacion 3D en Blender a partir de plan.json (sin textos ni sonido: eso lo pone HyperFrames).
     ~/.estudio/bvenv/bin/python estudio/escena.py <trabajo>/plan.json stills [pct] [t1,t2,...]
     ~/.estudio/bvenv/bin/python estudio/escena.py <trabajo>/plan.json anim [pct] [f0] [f1]
-stills -> <trabajo>/stills/s_<t>.png (por defecto el medio de cada beat); anim -> <trabajo>/frames/f_####.png"""
+    ~/.estudio/bvenv/bin/python estudio/escena.py <trabajo>/plan.json qa       (mide si los pies patinan o se hunden)
+stills -> <trabajo>/stills/s_<t>.png (por defecto el medio de cada beat); anim -> <trabajo>/frames/f_####.png
+Caminar, girar y saltar estan en andar.py (pies clavados al suelo)."""
 import sys, os, math, random, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -12,11 +14,12 @@ rbx.ASSETS = os.path.join(C.KIT, "assets")
 from rbx import cast, acting, town as T, story
 from rbx.core import *
 from mathutils import Vector
+import andar
 
 PLAN = json.load(open(sys.argv[1], encoding="utf-8"))
 W = os.path.dirname(os.path.abspath(sys.argv[1]))
 MODE = sys.argv[2] if len(sys.argv) > 2 else "stills"
-PCT = int(sys.argv[3]) if len(sys.argv) > 3 else 50
+PCT = int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3].isdigit() else 50
 END = PLAN["end"]
 P = C.personajes()
 R = PLAN["reparto"]
@@ -123,7 +126,10 @@ for r in R:
     for ob in list(ch.coll.all_objects):
         if any(k.lower() in ob.name.lower() for k in P[r].get("ocultar", [])):
             force_hidden(ob)
-    acting.breathe(ch, 0.8)
+    # respiracion: cabeza y brazos se mecen; la cadera casi nada (si sube y baja, los pies flotan o se hunden)
+    noise(ch.hip, "location", 2, 0.008, 18)
+    noise(ch.neck, "rotation_euler", 2, 0.06, 22); noise(ch.neck, "rotation_euler", 0, 0.035, 26)
+    noise(ch.shL, "rotation_euler", 0, 0.04, 30); noise(ch.shR, "rotation_euler", 0, 0.04, 33)
     acting.blink(ch, 0, END, seed=len(CH) * 3 + 1)
     CH[r] = ch
 
@@ -196,9 +202,7 @@ for bi, b in enumerate(PLAN["beats"]):
     if a == "entran":
         for r in R:
             ch = CH[r]
-            ch.walk(t0, t0 + d - 0.45, tuple(START[r]), tuple(X[r]), rate=1.8)
-            ch.pose(t0 + d - 0.4, rot=math.degrees(ch.root.rotation_euler[2]))
-            ch.pose(t0 + d - 0.1, rot=REST[r])
+            andar.andar(ch, t0, t0 + d - 0.6, tuple(START[r]), tuple(X[r]), girar_antes=False, mirar_final=REST[r])
     elif a == "ve":
         r = b["quien"]; ch = CH[r]
         E(ch, t0, "pop_shock"); acting.act(ch, t0, "shock", 0.6); bang(ch, t0 + 0.05, f"bang{bi}")
@@ -238,28 +242,29 @@ for bi, b in enumerate(PLAN["beats"]):
         for ch, r, s in ((L, q[0], -1), (Rr, q[1], 1)):
             meet = (mid + s * 1.15, 0, 0)
             ch.pose(t0, loc=tuple(X[r]))
-            acting.run(ch, t0 + 0.05, HF - 0.3, tuple(X[r]), meet, rate=3.4)
+            andar.andar(ch, t0 + 0.34, HF - 0.22, tuple(X[r]), meet, modo="trotar", asentar=False)
             E(ch, t0 + 0.05, "toothy")
-            ch.pose(HF - 0.3, torso=(0, 0, 0))
+            ch.pose(HF - 0.1, legL=(0, 0), legR=(0, 0), kneeL=6, kneeR=6, hipz=0.0, torso=(0, 0, 0))
             arm = "armR" if s < 0 else "armL"
             ch.pose(HF - 0.14, **{arm: (110, 8)}); ch.pose(HF, **{arm: (150, 14)}, torso=(0, 6, 0))
             ch.pose(HF + 0.3, **{arm: (150, 14)}); ch.pose(HF + 0.5, **{arm: (5, 6)}, torso=(0, 0, 0))
             E(ch, HF, "joy")
-            # vuelven a su sitio de un saltito
-            ch.pose(HF + 0.35, loc=meet); ch.pose(t1 - 0.05, loc=tuple(X[r]), rot=REST[r])
+            # vuelven a su sitio de un saltito hacia atras (el cuerpo solo se mueve en el aire)
+            tl = andar.saltito(ch, HF + 0.32, meet, tuple(X[r]), dur=0.4, alto=0.5)
+            andar.girar(ch, tl + 0.02, REST[r])
         burst(f"hf{bi}", (mid, -0.6, 6.0), HF)
     elif a == "salta":
         r = b["quien"]; E(CH[r], t0, "toothy")
-        acting.jump(CH[r], t0 + 0.05, height=1.8, dur=0.55, loc=tuple(X[r]))
+        andar.salto(CH[r], t0 + 0.12, alto=1.8, dur=0.55, loc=tuple(X[r]))
     elif a == "celebran":
         for i, r in enumerate(R):
             ch = CH[r]
-            ch.pose(t0, rot=REST[r]); ch.pose(t0 + 0.3, rot=0)
+            andar.girar(ch, t0 + 0.02, 0, dur=0.32)
             E(ch, t0 + 0.05, "joy")
             acting.act(ch, t0 + 0.3, "cheer", 1.0, antic=0)
-            acting.jump(ch, t0 + 0.75 + i * 0.08, height=1.8, dur=0.55, loc=tuple(X[r]))
+            andar.salto(ch, t0 + 0.75 + i * 0.08, alto=1.8, dur=0.55, loc=tuple(X[r]), brazos=(170, 30))
             ch.pose(t0 + 1.5, armL=(170, 30), armR=(170, 30))
-            acting.jump(ch, t0 + 1.6 + i * 0.08, height=1.4, dur=0.5, loc=tuple(X[r]))
+            andar.salto(ch, t0 + 1.62 + i * 0.08, alto=1.4, dur=0.5, loc=tuple(X[r]), brazos=(170, 30))
             ch.pose(t0 + 2.35, armL=(5, 6), armR=(5, 6))
             wave(ch, t0 + 2.45, max(t0 + 2.6, END - 0.3), "armR" if X[r].x <= 0 else "armL")
             E(ch, t0 + 2.45, "toothy")
@@ -267,8 +272,33 @@ for bi, b in enumerate(PLAN["beats"]):
     elif a == "se_van":
         for r in R:
             ch = CH[r]
-            ch.walk(t0, t1, tuple(X[r]), (X[r].x + 16, 0, 0), rate=2.2)
+            andar.andar(ch, t0 + 0.25, t1 + 1.5, tuple(X[r]), (X[r].x + 16, 0, 0), prep=0.25, asentar=False)
             E(ch, t0, "smile")
+
+
+# ------------------------------------------------------------------ poses sostenidas
+def sostener(min_gap=18, lead=7):
+    """Entre dos claves muy separadas, Bezier arrastra el valor durante segundos (la cadera se hunde poco a poco,
+    la cabeza gira en camara lenta). Se inserta una copia de la clave anterior `lead` cuadros antes de la
+    siguiente: la pose se mantiene y la transicion dura ~0,25 s. El ruido de respiracion sigue encima."""
+    n = 0
+    for r in R:
+        for ob in CH[r].coll.all_objects:
+            ad = ob.animation_data
+            if not (ad and ad.action):
+                continue
+            for fc in fcurves(ad.action):
+                if fc.data_path not in ("location", "rotation_euler", "scale"):
+                    continue
+                ks = sorted((k.co[0], k.co[1]) for k in fc.keyframe_points)
+                for (fa, va), (fb, vb) in zip(ks, ks[1:]):
+                    if fb - fa >= min_gap and abs(vb - va) > 1e-4:
+                        fc.keyframe_points.insert(fb - lead, va, options={"FAST"}); n += 1
+                fc.update()
+    print("poses sostenidas:", n)
+
+
+sostener()
 
 
 # ------------------------------------------------------------------ camaras (cortes con marcadores)
@@ -288,8 +318,64 @@ sc.camera = CUTS[0][1]
 light("fill", "AREA", (0, -14, 9), 1400, (1.0, 0.95, 0.9), size=10, target=(0, 0, 4))
 light("rim", "AREA", (0, 10, 10), 900, (1.0, 0.9, 0.75), size=8, target=(0, 0, 4))
 
+# ------------------------------------------------------------------ QA de pies (sin render)
+def foot_qa(t0=0.0, t1=None):
+    """Por personaje y beat: deslizamiento del centro de la suela del pie apoyado (cm por cuadro) y cuanto se
+    hunde o flota el pie mas bajo (cm). Un pie esta apoyado si es el mas bajo y esta a <5 cm del suelo."""
+    t1 = END if t1 is None else t1
+    sole = {}
+    for r in R:
+        for lado, obs in andar.suelas(CH[r]).items():
+            for o in obs:
+                zs = min(v.co.z for v in o.data.vertices)        # suela en coordenadas propias de la malla
+                sole[(r, lado, o.name)] = [v.index for v in o.data.vertices if v.co.z < zs + 0.02]
+    prev, res, alt = {}, {}, {}
+    for f in range(F(t0), F(t1) + 1):
+        sc.frame_set(f)
+        dg = bpy.context.evaluated_depsgraph_get()
+        t = f / FPS
+        bt = next((b for b in PLAN["beats"] if b["t0"] <= t < b["t1"]), PLAN["beats"][-1])
+        for r in R:
+            pies = []
+            for lado in "LR":
+                zmin, cen = 9, None
+                for (rr, ll, name), ids in sole.items():
+                    if rr != r or ll != lado:
+                        continue
+                    e = bpy.data.objects[name].evaluated_get(dg); M = e.matrix_world
+                    zmin = min(zmin, min((M @ v.co).z for v in e.data.vertices))
+                    if name.endswith("_lo"):                 # centro de la suela: pierna baja
+                        cen = sum((M @ e.data.vertices[i].co for i in ids), Vector()) / len(ids)
+                pies.append((zmin, lado, cen))
+            z, lado, cen = min(pies)
+            alt.setdefault((r, bt["accion"]), []).append(z * 100)
+            if r in prev and prev[r][1] == lado and z < 0.05 and prev[r][0] < 0.05:
+                dd = (Vector((cen.x, cen.y)) - prev[r][2]).length * 100
+                res.setdefault((r, bt["accion"]), []).append(dd)
+                if dd > 8 and os.environ.get("QA_VERBOSE"):
+                    print(f"    cuadro {f} {r} {bt['accion']} desliz {dd:.1f} cm (pie {lado}, z {z*100:.1f} cm)")
+            prev[r] = (z, lado, Vector((cen.x, cen.y)))
+    tot = []
+    for k in sorted(alt):
+        v = res.get(k, [0]); tot += v; zz = alt[k]
+        print(f"  pies {k[0]:6s} {k[1]:13s} desliz medio {sum(v)/len(v):5.2f} cm/cuadro  max {max(v):5.2f} | "
+              f"pie mas bajo: se hunde hasta {-min(zz):5.1f} cm")
+    print(f"  TOTAL desliz medio {sum(tot)/len(tot):.2f} cm/cuadro, max {max(tot):.2f}")
+
+
 # ------------------------------------------------------------------ render
-if MODE == "stills":
+if MODE == "qa":
+    foot_qa()
+elif MODE == "traza":                       # traza <quien> <t0> <t1>: suelas cuadro a cuadro (depurar pasos)
+    r, ta, tb = sys.argv[3], float(sys.argv[4]), float(sys.argv[5])
+    for f in range(F(ta), F(tb) + 1):
+        sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); out = []
+        for lado, obs in andar.suelas(CH[r]).items():
+            pts = [x.evaluated_get(dg).matrix_world @ v.co for x in obs for v in x.evaluated_get(dg).data.vertices]
+            z = min(p.z for p in pts); lo = [p for p in pts if p.z < z + 0.03]; c = sum(lo, Vector()) / len(lo)
+            out.append(f"pie {lado}: x{c.x:+.3f} y{c.y:+.3f} z{z:+.3f}")
+        print(f, " | ".join(out))
+elif MODE == "stills":
     out = os.path.join(W, "stills"); os.makedirs(out, exist_ok=True)
     ts = [float(a) for a in sys.argv[4].split(",")] if len(sys.argv) > 4 else \
         [round((b["t0"] + b["t1"]) / 2, 2) for b in PLAN["beats"]]
