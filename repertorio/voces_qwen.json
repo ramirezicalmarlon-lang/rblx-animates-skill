@@ -1,0 +1,22 @@
+{
+  "rai":     {"instruct": "Voz de un niño mexicano de 12 años. Aguda, brillante y alegre; habla rápido y con mucha energía, como si siempre estuviera sonriendo.",
+              "muestra": "¡Hola! Soy Rai. Me encanta correr, jugar y hacer nuevos amigos. ¿Vienes conmigo?"},
+  "ale":     {"instruct": "Voz de un niño latino de 12 años. Tono medio-agudo, relajado y amable; habla tranquilo, con calidez y un toque de humor.",
+              "muestra": "¿Qué onda? Soy Ale. Yo soy el tranquilo del grupo... pero cuando hay que jugar, ¡voy con todo!"},
+  "luna":    {"instruct": "Voz de una niña latina de 12 años. Segura de sí misma y un poco sarcástica; tono claro, habla con ritmo y entonación expresiva.",
+              "muestra": "Soy Luna. Y no, no voy a perder esta carrera. Nunca pierdo, ¿o sí?"},
+  "vale":    {"instruct": "Voz de una niña pequeña de 8 años. Muy aguda, curiosa y emocionada; habla rápido, con preguntas y risitas.",
+              "muestra": "¡Hola, hola! Soy Vale. ¿Por qué el cielo es azul? ¿Y por qué los perros mueven la cola?"},
+  "tono":    {"instruct": "Voz de un niño travieso de 10 años. Aguda y pícara; habla con picardía y entusiasmo, como quien prepara una broma.",
+              "muestra": "Je, je... Soy Toño. ¿Ves ese globo de agua? Pues no es para mí... ¡es para ti!"},
+  "mama":    {"instruct": "Voz de una mujer latina de 38 años, mamá cariñosa pero firme. Cálida, tono medio, habla clara y con dulzura.",
+              "muestra": "Hola, cariño. Soy mamá Rosa. La cena está lista... ¡y nada de videojuegos hasta terminar la tarea!"},
+  "papa":    {"instruct": "Voz de un hombre latino de 42 años, papá despistado y bonachón. Grave pero amigable, habla con humor y algo distraído.",
+              "muestra": "¡Hola, familia! Soy papá Ricardo. ¿Alguien ha visto mis llaves? ...Ah, estaban en mi mano."},
+  "abuelo":  {"instruct": "Voz de un abuelo de 75 años. Grave, cálida y un poco rasposa; habla despacio, con pausas y sabiduría.",
+              "muestra": "Soy el abuelo Otto. Cuando yo tenía tu edad... caminábamos diez kilómetros para ir a la escuela."},
+  "abuela":  {"instruct": "Voz de una abuela de 72 años. Dulce y un poco temblorosa, tono medio-agudo; habla despacio y con cariño, le encanta el chisme.",
+              "muestra": "Ay, mi amor, soy la abuela Perla. ¿Ya te contaron lo que pasó con la vecina? ¡Ven, siéntate!"},
+  "alcalde": {"instruct": "Voz de un hombre de 55 años, alcalde presumido y dramático. Muy grave y pomposa, habla lento y teatral, como en un discurso.",
+              "muestra": "¡Ciudadanos! Yo, el gran alcalde Bigotes, declaro este día... ¡el día más importante de la historia!"}
+}
