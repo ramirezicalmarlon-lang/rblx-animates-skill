@@ -10,10 +10,12 @@ Usa el estudio de `estudio/` (lee `estudio/README.md`). Flujo:
    `estudio/setup.sh` (~10 min). Mientras tanto, avanza con el paso 2.
 2. **Pasar el guion a JSON.** Convierte el texto del usuario a `estudio/guiones/<slug>.json` con el formato del
    README.
-   - Usa solo personajes de `repertorio/personajes.json`. Si el guion pide uno que no existe, propón el más
+   - Usa solo personajes de `repertorio/personajes.json`: hay 10 adultos/jóvenes, 10 niños y 5 mascotas. Si el guion pide uno que no existe, propón el más
      parecido o crea uno nuevo como explica el README, y díselo al usuario.
    - Usa solo las acciones, emociones y gestos soportados. Si algo no encaja, ofrece una alternativa o amplía
      `escena.py`.
+   - Elige escenario (`calle`, `patio`, `parque`) y hora (`dia`, `tarde`, `noche`) según el guion. Si no lo dice,
+     usa `parque` de día.
    - Respeta los diálogos del usuario palabra por palabra.
    - Muéstrale el guion convertido en pocas líneas (quién dice qué y qué pasa) y espera su OK, salvo que diga
      "hazlo directo".

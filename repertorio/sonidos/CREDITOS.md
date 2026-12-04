@@ -17,3 +17,12 @@ CC0 no requiere crédito; CC BY sí: incluye estas líneas en la descripción de
 - **running footsteps** (cc0): "Funny Running Footsteps Slip into Glass Bottles and Crash.wav" by WannyManny is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
 - **children laughing** (cc0): "Giggling.wav" by mrbriandesign is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
 - **cartoon pop up** (cc0): "cartoon poppyup appearances -0003.aiff" by martian is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+
+## Mascotas y ambiente nocturno (todos CC0, crédito opcional)
+
+- **ladrido.mp3** (cc0): "Single Dog Bark" by kwahmah_02 is marked with CC0 1.0. https://freesound.org/people/kwahmah_02/sounds/277058
+- **maullido.mp3** (cc0): "Cat meow" by philsapphire is marked with CC0 1.0. https://freesound.org/people/philsapphire/sounds/256452
+- **cuac.mp3** (cc0): "Cartoon - Duck Quack" by Breviceps is marked with CC0 1.0. https://freesound.org/people/Breviceps/sounds/445960
+- **conejo.mp3** (cc0): "Squeeze Toy.mp3" by survivalzombie is marked with CC0 1.0. https://freesound.org/people/survivalzombie/sounds/240015
+- **tortuga.mp3** (cc0): "classic dizzy take slide whistle.wav" by martian is marked with CC0 1.0. https://freesound.org/people/martian/sounds/403002
+- **grillos.mp3** (cc0): "Crickets Chirping At Night Free High Quality Sound FX" by deleted_user_7146007 is marked with CC0 1.0. https://freesound.org/people/deleted_user_7146007/sounds/383275

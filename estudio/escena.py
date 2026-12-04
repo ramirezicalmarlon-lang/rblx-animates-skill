@@ -14,7 +14,7 @@ rbx.ASSETS = os.path.join(C.KIT, "assets")
 from rbx import cast, acting, town as T, story
 from rbx.core import *
 from mathutils import Vector
-import andar
+import andar, ninos, animales, vecindario
 
 PLAN = json.load(open(sys.argv[1], encoding="utf-8"))
 W = os.path.dirname(os.path.abspath(sys.argv[1]))
@@ -34,32 +34,8 @@ sc.eevee.use_raytracing = False
 
 
 # ------------------------------------------------------------------ escenarios
-def parque():
-    T.sky("day", strength=1.1)
-    T.sun(strength=4.2, elev=40, azim=-30)
-    box("ground", (200, 200, 0.2), (0, 40, -0.1), mat("grass", hexc("#6cc24a"), 0.85), 0.0)
-    box("path", (200, 5.0, 0.06), (0, 0, 0.03), mat("path", hexc("#e6cf9c"), 0.8), 0.0)
-    for sy in (-1, 1):
-        box(f"edge{sy}", (200, 0.35, 0.18), (0, sy * 2.6, 0.09), mat("edge", hexc("#cdb27a"), 0.8), 0.04)
-    for i, (x, y, s) in enumerate([(-22, 14, 1.2), (-9, 22, 1.4), (6, 16, 1.1), (19, 24, 1.5), (30, 12, 1.2),
-                                   (-34, 26, 1.5), (-16, 34, 1.3), (12, 38, 1.6), (-28, 8, 1.0), (24, 6, 0.9)]):
-        T.tree(f"tree{i}", (x, y, 0), s, seed=i)
-    T.bench("bench1", (-11, 4.6, 0), rot=180)
-    T.bench("bench2", (11, 4.6, 0), rot=180)
-    for i, x in enumerate((-18, -4, 4, 18)):
-        T.planter(f"pl{i}", (x, 4.2, 0), s=0.9, seed=i)
-    fcols = ["#ff5c8a", "#ffd23a", "#ffffff", "#ff8a3c", "#b07cff"]
-    for i in range(70):
-        x, y = rnd.uniform(-30, 30), rnd.choice([rnd.uniform(-14, -3.5), rnd.uniform(3.5, 14)])
-        sphere(f"fl{i}", 0.18, (x, y, 0.15), mat("fl" + fcols[i % 5], hexc(fcols[i % 5]), 0.5), (1, 1, 0.6), seg=8)
-    for i, (x, y, c) in enumerate([(-12.2, 5.4, "#ff4d6d"), (-11.6, 5.8, "#4dabff"), (11.4, 5.6, "#ffd23a")]):
-        b = sphere(f"balloon{i}", 0.75, (x, y, 6.2 + i * 0.4), mat("bal" + c, hexc(c), 0.25, coat=0.6), (1, 1, 1.18))
-        cyl(f"bstr{i}", 0.02, 5.4, (x, y, 3.3 + i * 0.2), mat("str", hexc("#f4f4f4"), 0.6), 6)
-        noise(b, "location", 2, 0.15, 40); noise(b, "location", 0, 0.1, 50)
-
-
-ESCENARIOS = {"parque": parque}     # para un escenario nuevo: escribe una funcion y registrala aqui
-ESCENARIOS.get(PLAN["escenario"], parque)()
+# calle | patio | parque, de dia, tarde o noche (estudio/vecindario.py). Devuelve las luces de relleno.
+LUZ = vecindario.escenario(PLAN.get("escenario", "parque"), PLAN.get("hora", "dia"))
 
 
 # ------------------------------------------------------------------ personajes
@@ -113,15 +89,35 @@ def force_hidden(ob):
                     kp.co[1] = 1.0
 
 
+def crear(r, loc, rot, kw):
+    """Personaje del repertorio: nino (ninos.py), animal (animales.py) o rol del kit (cast.py)."""
+    nombre = P[r]["nombre"].split()[0]
+    if "nino" in P[r]:
+        return cast.cine_finish(ninos.nino(P[r]["nino"], 0, END, "happy", name=nombre, loc=loc, rot=rot, **kw))
+    if "animal" in P[r]:
+        return animales.animal(P[r]["animal"], 0, END, name=nombre, loc=loc, rot=rot, **kw)
+    return cast.make(P[r]["role"], 0, END, "happy", loc=loc, rot=rot, name=nombre, prop=False, cine=True, **kw)
+
+
 first = PLAN["beats"][0]["accion"] if PLAN["beats"] else ""
+ANI = lambda r: "animal" in P[r]
+CARA = {r: (float(P[r]["animal"].get("altura_cara", 2.0)) * P[r].get("escala", 1.0) if "animal" in P[r]
+            else 4.3 * P[r].get("escala", 1.0) * (1.15 if "nino" in P[r] else 1.0)) for r in R}   # = plan.cara
+# expresiones del kit -> emociones de las mascotas
+A_EMO = {"smile": "feliz", "happy": "feliz", "grin": "feliz", "joy": "risa", "toothy": "emocionado",
+         "pop_shock": "sorpresa", "shock": "sorpresa", "gasp": "sorpresa", "worried": "triste", "angry": "enojado"}
 CH, START = {}, {}
 for r in R:
     x = X[r].x
     out = 1 if x > 0.1 else (-1 if x < -0.1 else 0)
-    START[r] = Vector((x + out * 6.5, 0 if out else 7.0, 0)) if first == "entran" else X[r].copy()
+    lento = ANI(r) and animales.ESPECIES[P[r]["animal"]["especie"]].get("lenta")   # la tortuga entra de cerca
+    k = 0.45 if lento else 1.0
+    START[r] = Vector((x + out * 6.5 * k, 0 if out else 7.0 * k, 0)) if first == "entran" else X[r].copy()
     kw = {"scale": P[r]["escala"]} if "escala" in P[r] else {}
-    ch = cast.make(P[r]["role"], 0, END, "happy", loc=tuple(START[r]), rot=REST[r], name=P[r]["nombre"].split()[0],
-                   prop=False, cine=True, **kw)
+    ch = crear(r, tuple(START[r]), REST[r], kw)
+    CH[r] = ch
+    if ANI(r):
+        continue
     recolor(ch, P[r].get("colores", {}))
     for ob in list(ch.coll.all_objects):
         if any(k.lower() in ob.name.lower() for k in P[r].get("ocultar", [])):
@@ -131,11 +127,13 @@ for r in R:
     noise(ch.neck, "rotation_euler", 2, 0.06, 22); noise(ch.neck, "rotation_euler", 0, 0.035, 26)
     noise(ch.shL, "rotation_euler", 0, 0.04, 30); noise(ch.shR, "rotation_euler", 0, 0.04, 33)
     acting.blink(ch, 0, END, seed=len(CH) * 3 + 1)
-    CH[r] = ch
 
 
 def E(ch, t, expr):
-    acting.face(ch, t, expr)
+    if getattr(ch, "es_animal", False):
+        animales.expresion(ch, t, A_EMO.get(expr, "feliz"), dur=0.8)
+    else:
+        acting.face(ch, t, expr)
 
 
 def cam_arm(r):
@@ -162,6 +160,10 @@ def gesture(r, t0, t1, g):
     ch = CH[r]
     if not g or g == "ninguno":
         return
+    if ANI(r):                                     # las mascotas saludan con la pata; el resto lo hace la cara
+        if g in ("saludar", "animar"):
+            animales.pata_arriba(ch, t0 + 0.1, max(0.3, t1 - t0 - 0.5))
+        return
     if g == "saludar":
         wave(ch, t0, t1 - 0.2, cam_arm(r)); return
     name = GEST[g]
@@ -173,7 +175,8 @@ def gesture(r, t0, t1, g):
 
 def bang(ch, t, name):
     Mt = mat("bang_y", hexc("#ffd23a"), 0.3, emit=hexc("#ffd23a"), estr=2.5)
-    ob = text(name, "!", (0, 0, 7.0), 1.6, Mt, rot=(90, 0, 0), extrude=0.12,
+    alto = (CARA[next(r for r in R if CH[r] is ch)] + 1.9) / ch.root.scale[2] if ch is not None else 7.0
+    ob = text(name, "!", (0, 0, alto), 1.6, Mt, rot=(90, 0, 0), extrude=0.12,
               font=os.path.join(C.KIT, "assets/fonts/Bangers-Regular.ttf"), parent=ch.root)
     ob.rotation_euler = (math.radians(90), 0, -ch.root.rotation_euler[2])
     for tt, s in ((t - 0.04, 0.0), (t, 0.0), (t + 0.09, 1.4), (t + 0.18, 0.9), (t + 0.26, 1.0), (t + 0.85, 1.0),
@@ -194,6 +197,8 @@ def burst(name, loc, t, cols=("#ffd23a", "#ffffff", "#ff8a3c")):
 
 
 # ------------------------------------------------------------------ acciones
+# Cada accion tiene version para personas (andar.py + acting) y para mascotas (animales.py).
+AN = animales
 for r in R:
     E(CH[r], 0.0, "smile")
 for bi, b in enumerate(PLAN["beats"]):
@@ -202,63 +207,120 @@ for bi, b in enumerate(PLAN["beats"]):
     if a == "entran":
         for r in R:
             ch = CH[r]
-            andar.andar(ch, t0, t0 + d - 0.6, tuple(START[r]), tuple(X[r]), girar_antes=False, mirar_final=REST[r])
+            if ANI(r):
+                AN.mover(ch, t0, t0 + d - 0.7, tuple(START[r]), tuple(X[r]), girar_antes=False)
+                AN.girar(ch, t0 + d - 0.7 + 0.45, REST[r])
+            else:
+                andar.andar(ch, t0, t0 + d - 0.6, tuple(START[r]), tuple(X[r]), girar_antes=False, mirar_final=REST[r])
     elif a == "ve":
         r = b["quien"]; ch = CH[r]
-        E(ch, t0, "pop_shock"); acting.act(ch, t0, "shock", 0.6); bang(ch, t0 + 0.05, f"bang{bi}")
-        E(ch, t0 + 0.42, "joy"); ch.pose(t0 + 0.5, armL=(5, 6), armR=(5, 6), torso=(0, 0, 0), head=(0, 0, 0))
+        bang(ch, t0 + 0.05, f"bang{bi}")
+        if ANI(r):
+            AN.expresion(ch, t0, "sorpresa", 0.4); AN.salto(ch, t0 + 0.08, alto=0.35, dur=0.3, ligero=True)
+            AN.expresion(ch, t0 + 0.5, "feliz", 0.45)
+        else:
+            E(ch, t0, "pop_shock"); acting.act(ch, t0, "shock", 0.6)
+            E(ch, t0 + 0.42, "joy"); ch.pose(t0 + 0.5, armL=(5, 6), armR=(5, 6), torso=(0, 0, 0), head=(0, 0, 0))
     elif a == "habla":
         r = b["quien"]; ch = CH[r]
         e0, e1 = C.EMOCIONES.get(b.get("emocion", "feliz"))
         vd = PLAN["voz"][b["id"]]["dur"]
-        E(ch, t0 - 0.05, e0)
-        acting.talk(ch, t0, t0 + vd, syll=0.11, rest="smile" if e1 in ("smile", "grin") else "flat")
-        E(ch, t0 + vd + 0.02, e1)
+        if ANI(r):
+            AN.expresion(ch, t0 - 0.05, b.get("emocion", "feliz"), dur=vd)
+            AN.hablar(ch, t0, t0 + vd)
+        else:
+            E(ch, t0 - 0.05, e0)
+            acting.talk(ch, t0, t0 + vd, syll=0.11, rest="smile" if e1 in ("smile", "grin") else "flat")
+            E(ch, t0 + vd + 0.02, e1)
+            if b.get("emocion") == "risa":
+                acting.nod(ch, t0 + 0.1, n=3, amp=8)
         gesture(r, t0, t0 + vd, b.get("gesto", "ninguno"))
-        if b.get("emocion") == "risa":
-            acting.nod(ch, t0 + 0.1, n=3, amp=8)
         # los que escuchan: miran y reaccionan suave
         for o in R:
             if o != r:
                 E(CH[o], t0 + 0.3, "smile")
     elif a == "reacciona":
         r = b["quien"]; ch = CH[r]
-        e0, e1 = C.EMOCIONES.get(b.get("emocion", "feliz"))
-        E(ch, t0, e0)
-        if b.get("emocion") == "risa":
-            acting.nod(ch, t0 + 0.05, n=4, amp=10, rate=8)
-            acting.act(ch, t0, "cheer", 0.35, antic=0); ch.pose(t1 - 0.1, armL=(5, 6), armR=(5, 6))
-        elif b.get("emocion") in ("sorpresa", "miedo"):
-            acting.act(ch, t0, "recoil" if b["emocion"] == "miedo" else "shock", 0.7)
-            ch.pose(t1 - 0.1, armL=(5, 6), armR=(5, 6), torso=(0, 0, 0), head=(0, 0, 0))
+        emo = b.get("emocion", "feliz")
+        e0, e1 = C.EMOCIONES.get(emo)
+        if ANI(r):
+            AN.expresion(ch, t0, emo, dur=d)
+            if emo in ("risa", "emocionado", "feliz"):
+                AN.salto(ch, t0 + 0.12, alto=0.3, dur=0.28, ligero=True)
+            elif emo in ("sorpresa", "miedo"):
+                AN.salto(ch, t0 + 0.06, alto=0.45, dur=0.3, ligero=True)
+        else:
+            E(ch, t0, e0)
+            if emo == "risa":
+                acting.nod(ch, t0 + 0.05, n=4, amp=10, rate=8)
+                acting.act(ch, t0, "cheer", 0.35, antic=0); ch.pose(t1 - 0.1, armL=(5, 6), armR=(5, 6))
+            elif emo in ("sorpresa", "miedo"):
+                acting.act(ch, t0, "recoil" if emo == "miedo" else "shock", 0.7)
+                ch.pose(t1 - 0.1, armL=(5, 6), armR=(5, 6), torso=(0, 0, 0), head=(0, 0, 0))
+            E(ch, t1 - 0.05, e1)
         gesture(r, t0 + 0.1, t1, b.get("gesto", "ninguno"))
-        E(ch, t1 - 0.05, e1)
+    elif a == "sonido":                                # la mascota ladra / maulla / hace cuac
+        r = b["quien"]; AN.sonido(CH[r], t0 + 0.05, min(0.9, d - 0.15))
     elif a == "chocan_manos":
         q = b.get("quienes") or R[:2]
         q = sorted(q, key=lambda r: X[r].x)
-        L, Rr = CH[q[0]], CH[q[1]]
         mid = (X[q[0]].x + X[q[1]].x) / 2
         HF = t0 + 1.05
-        for ch, r, s in ((L, q[0], -1), (Rr, q[1], 1)):
-            meet = (mid + s * 1.15, 0, 0)
+        for r, s in ((q[0], -1), (q[1], 1)):
+            ch = CH[r]
+            otro = q[1] if s < 0 else q[0]
+            if ANI(otro) and not ANI(r):           # nino + mascota: el nino espera y la mascota llega a el
+                meet = tuple(X[r])
+            elif ANI(r) and not ANI(otro):
+                meet = (X[otro].x + s * 1.4, 0, 0)
+            else:
+                meet = (mid + s * (1.0 if ANI(r) else 1.15), 0, 0)
             ch.pose(t0, loc=tuple(X[r]))
-            andar.andar(ch, t0 + 0.34, HF - 0.22, tuple(X[r]), meet, modo="trotar", asentar=False)
+            if ANI(r):                                  # la mascota trota, salta y choca con la pata
+                AN.mover(ch, t0 + 0.34, HF - 0.36, tuple(X[r]), meet)
+                AN.expresion(ch, t0 + 0.05, "emocionado", 1.4)
+                AN.salto(ch, HF - 0.2, alto=0.6, dur=0.4, p0=meet, p1=meet)
+                AN.pata_arriba(ch, HF - 0.06, 0.35)
+                tl = AN.salto(ch, HF + 0.5, alto=0.4, dur=0.35, p0=meet, p1=tuple(X[r]), ligero=True)
+                AN.girar(ch, tl + 0.05, REST[r])
+                continue
+            quieto = Vector(meet) == X[r]
+            if quieto:                              # gira hacia la mascota y se agacha un poco para chocar abajo
+                andar.girar(ch, t0 + 0.3, 30 if s < 0 else -30)
+            else:
+                andar.andar(ch, t0 + 0.34, HF - 0.22, tuple(X[r]), meet, modo="trotar", asentar=False)
             E(ch, t0 + 0.05, "toothy")
-            ch.pose(HF - 0.1, legL=(0, 0), legR=(0, 0), kneeL=6, kneeR=6, hipz=0.0, torso=(0, 0, 0))
+            if not quieto:
+                ch.pose(HF - 0.1, legL=(0, 0), legR=(0, 0), kneeL=6, kneeR=6, hipz=0.0, torso=(0, 0, 0))
             arm = "armR" if s < 0 else "armL"
-            ch.pose(HF - 0.14, **{arm: (110, 8)}); ch.pose(HF, **{arm: (150, 14)}, torso=(0, 6, 0))
-            ch.pose(HF + 0.3, **{arm: (150, 14)}); ch.pose(HF + 0.5, **{arm: (5, 6)}, torso=(0, 0, 0))
+            alto = (150, 14) if not ANI(otro) else (75, 10)      # con una mascota, la mano va mas abajo
+            ch.pose(HF - 0.14, **{arm: (alto[0] * 0.75, 8)}); ch.pose(HF, **{arm: alto}, torso=(0, 6, 0))
+            ch.pose(HF + 0.3, **{arm: alto}); ch.pose(HF + 0.5, **{arm: (5, 6)}, torso=(0, 0, 0))
             E(ch, HF, "joy")
             # vuelven a su sitio de un saltito hacia atras (el cuerpo solo se mueve en el aire)
-            tl = andar.saltito(ch, HF + 0.32, meet, tuple(X[r]), dur=0.4, alto=0.5)
-            andar.girar(ch, tl + 0.02, REST[r])
-        burst(f"hf{bi}", (mid, -0.6, 6.0), HF)
+            if quieto:
+                andar.girar(ch, HF + 0.55, REST[r])
+            else:
+                tl = andar.saltito(ch, HF + 0.32, meet, tuple(X[r]), dur=0.4, alto=0.5)
+                andar.girar(ch, tl + 0.02, REST[r])
+        burst(f"hf{bi}", (mid, -0.6, min(CARA[q[0]], CARA[q[1]]) + (1.2 if not (ANI(q[0]) or ANI(q[1])) else 0.2)), HF)
     elif a == "salta":
         r = b["quien"]; E(CH[r], t0, "toothy")
-        andar.salto(CH[r], t0 + 0.12, alto=1.8, dur=0.55, loc=tuple(X[r]))
+        if ANI(r):
+            AN.salto(CH[r], t0 + 0.12, alto=1.0, dur=0.5, p0=tuple(X[r]))
+        else:
+            andar.salto(CH[r], t0 + 0.12, alto=1.8, dur=0.55, loc=tuple(X[r]))
     elif a == "celebran":
         for i, r in enumerate(R):
             ch = CH[r]
+            if ANI(r):
+                AN.girar(ch, t0 + 0.02, 0, 0.32)
+                AN.expresion(ch, t0 + 0.05, "emocionado", d - 0.2)
+                AN.sonido(ch, t0 + 0.35 + 0.25 * [x for x in R if ANI(x)].index(r), 0.5)
+                AN.salto(ch, t0 + 0.95 + i * 0.08, alto=1.1, dur=0.5, p0=tuple(X[r]))
+                AN.salto(ch, t0 + 1.75 + i * 0.08, alto=0.9, dur=0.45, p0=tuple(X[r]))
+                AN.pata_arriba(ch, t0 + 2.55, max(0.4, END - t0 - 3.0))
+                continue
             andar.girar(ch, t0 + 0.02, 0, dur=0.32)
             E(ch, t0 + 0.05, "joy")
             acting.act(ch, t0 + 0.3, "cheer", 1.0, antic=0)
@@ -272,8 +334,16 @@ for bi, b in enumerate(PLAN["beats"]):
     elif a == "se_van":
         for r in R:
             ch = CH[r]
-            andar.andar(ch, t0 + 0.25, t1 + 1.5, tuple(X[r]), (X[r].x + 16, 0, 0), prep=0.25, asentar=False)
-            E(ch, t0, "smile")
+            if ANI(r):
+                lejos = 5 if AN.ESPECIES[P[r]["animal"]["especie"]].get("lenta") else 16
+                AN.mover(ch, t0 + 0.3, t1 + 1.5, tuple(X[r]), (X[r].x + lejos, 0, 0))
+                AN.expresion(ch, t0, "feliz", d)
+            else:
+                andar.andar(ch, t0 + 0.25, t1 + 1.5, tuple(X[r]), (X[r].x + 16, 0, 0), prep=0.25, asentar=False)
+                E(ch, t0, "smile")
+for r in R:
+    if ANI(r):
+        AN.cerrar_parpadeos(CH[r])
 
 
 # ------------------------------------------------------------------ poses sostenidas
@@ -315,8 +385,8 @@ sc.timeline_markers.clear()
 for t0, ob in CUTS:
     m = sc.timeline_markers.new(f"cut{t0}", frame=F(t0)); m.camera = ob
 sc.camera = CUTS[0][1]
-light("fill", "AREA", (0, -14, 9), 1400, (1.0, 0.95, 0.9), size=10, target=(0, 0, 4))
-light("rim", "AREA", (0, 10, 10), 900, (1.0, 0.9, 0.75), size=8, target=(0, 0, 4))
+light("fill", "AREA", (0, -14, 9), LUZ["fill"][0], LUZ["fill"][1], size=10, target=(0, 0, 4))
+light("rim", "AREA", (0, 10, 10), LUZ["rim"][0], LUZ["rim"][1], size=8, target=(0, 0, 4))
 
 # ------------------------------------------------------------------ QA de pies (sin render)
 def foot_qa(t0=0.0, t1=None):
@@ -324,7 +394,8 @@ def foot_qa(t0=0.0, t1=None):
     hunde o flota el pie mas bajo (cm). Un pie esta apoyado si es el mas bajo y esta a <5 cm del suelo."""
     t1 = END if t1 is None else t1
     sole = {}
-    for r in R:
+    RH = [r for r in R if not ANI(r)]
+    for r in RH:
         for lado, obs in andar.suelas(CH[r]).items():
             for o in obs:
                 zs = min(v.co.z for v in o.data.vertices)        # suela en coordenadas propias de la malla
@@ -335,7 +406,7 @@ def foot_qa(t0=0.0, t1=None):
         dg = bpy.context.evaluated_depsgraph_get()
         t = f / FPS
         bt = next((b for b in PLAN["beats"] if b["t0"] <= t < b["t1"]), PLAN["beats"][-1])
-        for r in R:
+        for r in RH:
             pies = []
             for lado in "LR":
                 zmin, cen = 9, None
@@ -360,7 +431,47 @@ def foot_qa(t0=0.0, t1=None):
         v = res.get(k, [0]); tot += v; zz = alt[k]
         print(f"  pies {k[0]:6s} {k[1]:13s} desliz medio {sum(v)/len(v):5.2f} cm/cuadro  max {max(v):5.2f} | "
               f"pie mas bajo: se hunde hasta {-min(zz):5.1f} cm")
-    print(f"  TOTAL desliz medio {sum(tot)/len(tot):.2f} cm/cuadro, max {max(tot):.2f}")
+    if tot:
+        print(f"  TOTAL desliz medio {sum(tot)/len(tot):.2f} cm/cuadro, max {max(tot):.2f}")
+    patas_qa(t0, t1)
+
+
+def patas_qa(t0, t1):
+    """Igual que foot_qa para las mascotas: cada pata cuenta como apoyada si su punto mas bajo esta a <4 cm del suelo."""
+    RA = [r for r in R if ANI(r)]
+    if not RA:
+        return
+    patas = {}
+    for r in RA:
+        for i, lg in enumerate(CH[r].legs):
+            patas[(r, i)] = [o.name for o in lg["knee"].children_recursive if o.type == "MESH"]
+    prev, res, alt, tot = {}, {}, {}, []
+    for f in range(F(t0), F(t1) + 1):
+        sc.frame_set(f)
+        dg = bpy.context.evaluated_depsgraph_get()
+        t = f / FPS
+        bt = next((b for b in PLAN["beats"] if b["t0"] <= t < b["t1"]), PLAN["beats"][-1])
+        for (r, i), names in patas.items():
+            pts = []
+            for n in names:
+                e = bpy.data.objects[n].evaluated_get(dg); M = e.matrix_world
+                pts += [M @ v.co for v in e.data.vertices]
+            z = min(p.z for p in pts)
+            low = [p for p in pts if p.z < z + 0.03]
+            c = Vector((sum(p.x for p in low) / len(low), sum(p.y for p in low) / len(low)))
+            k = (r, bt["accion"])
+            alt.setdefault(k, []).append(z * 100)
+            if (r, i) in prev and z < 0.04 and prev[(r, i)][0] < 0.04:
+                dd = (c - prev[(r, i)][1]).length * 100
+                res.setdefault(k, []).append(dd)
+                if dd > 8 and os.environ.get("QA_VERBOSE"):
+                    print(f"    cuadro {f} {r} pata {i} {bt['accion']} desliz {dd:.1f} cm z {z*100:.1f}")
+            prev[(r, i)] = (z, c)
+    for k in sorted(alt):
+        v = res.get(k, [0]); tot += v; zz = alt[k]
+        print(f"  patas {k[0]:6s} {k[1]:13s} desliz medio {sum(v)/len(v):5.2f} cm/cuadro  max {max(v):5.2f} | "
+              f"pata mas baja: se hunde hasta {-min(zz):5.1f} cm")
+    print(f"  TOTAL patas desliz medio {sum(tot)/len(tot):.2f} cm/cuadro, max {max(tot):.2f}")
 
 
 # ------------------------------------------------------------------ render
@@ -383,6 +494,8 @@ elif MODE == "stills":
         sc.frame_set(F(t))
         sc.camera = [ob for t0, ob in CUTS if t0 <= t + 1e-6][-1]
         sc.render.filepath = os.path.join(out, f"s_{t:06.2f}.png")
+        if os.path.exists(sc.render.filepath):              # ya hecha (se relanza tras un fallo de Blender)
+            continue
         bpy.ops.render.render(write_still=True)
 else:
     out = os.path.join(W, "frames"); os.makedirs(out, exist_ok=True)

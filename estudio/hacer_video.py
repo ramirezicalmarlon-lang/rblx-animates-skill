@@ -43,7 +43,12 @@ for p in todo:
     elif p == "plan":
         run([sys.executable, "plan.py", guion])
     elif p == "stills":
-        run([C.BPY, "escena.py", plan_p, "stills", "40"], stdout=subprocess.DEVNULL)
+        shutil.rmtree(os.path.join(W, "stills"), ignore_errors=True)
+        n_beats = len(json.load(open(plan_p, encoding="utf-8"))["beats"])
+        for intento in range(8):                         # Blender a veces se cae: relanza y sigue con las que faltan
+            r = subprocess.run([C.BPY, "escena.py", plan_p, "stills", "40"], cwd=HERE, stdout=subprocess.DEVNULL)
+            if r.returncode == 0 and len(glob.glob(os.path.join(W, "stills/*.png"))) >= n_beats:
+                break
         st = sorted(glob.glob(os.path.join(W, "stills/*.png")))
         from_bpy = f"""
 import glob
@@ -54,7 +59,7 @@ Wd=Image.new('RGB',(216*len(ims),384)); [Wd.paste(im,(i*216,0)) for i,im in enum
         print("tira de control:", os.path.join(W, "stills_tira.png"))
         qa = subprocess.run([C.BPY, "escena.py", plan_p, "qa"], cwd=HERE, capture_output=True, text=True).stdout
         print("pies (deberia quedar < 1,5 cm/cuadro de media):")
-        print("\n".join(l for l in qa.splitlines() if l.strip().startswith(("pies", "TOTAL"))))
+        print("\n".join(l for l in qa.splitlines() if l.strip().startswith(("pies", "patas", "TOTAL"))))
     elif p == "musica":
         run([sys.executable, "musica.py", plan_p])
     elif p == "render":

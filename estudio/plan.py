@@ -14,10 +14,17 @@ SP = 4.0 if n == 2 else 3.2
 X = {r: (i - (n - 1) / 2) * SP for i, r in enumerate(R)}
 # mirar hacia el centro con un giro 3/4 hacia camara (yaw 0 = mira a camara, 90 = mira a +x)
 REST = {r: (0 if abs(X[r]) < 0.1 else (55 if X[r] < 0 else -55)) for r in R}
-H = 4.3   # altura de la cara
+H = 4.3   # altura de la cara de un personaje de escala 1
+
+
+def cara(r):
+    """Altura de la cara de r: los ninos son mas bajos (escala) y las mascotas dicen la suya en su ficha."""
+    if "animal" in P[r]:
+        return float(P[r]["animal"].get("altura_cara", 2.0)) * P[r].get("escala", 1.0)
+    return H * P[r].get("escala", 1.0) * (1.15 if "nino" in P[r] else 1.0)
 
 DUR = {"entran": 3.4, "ve": 0.95, "reacciona": 1.2, "chocan_manos": 2.5, "salta": 1.1, "celebran": 3.9,
-       "se_van": 2.6, "pausa": 0.8}
+       "se_van": 2.6, "pausa": 0.8, "sonido": 1.1}
 
 # efectos por accion: (desfase, archivo en repertorio/sonidos, volumen, duracion max | None, inicio en el archivo)
 SFX = {
@@ -37,20 +44,23 @@ SFX = {
 def mcu_cam(r, t0, t1, push=True):
     x = X[r]
     s = 0 if abs(x) < 0.1 else (1 if x < 0 else -1)          # la camara se pone del lado hacia donde mira
-    a = (x + 3.0 * s, -10.6, 5.0); b = (x + 3.4 * s, -9.4, 4.9) if push else a
-    return dict(t0=t0, t1=t1, a=a, b=b, ta=(x, 0, H - 0.2), tb=(x, 0, H), lens=(30, 34), fstop=2.8)
+    h = cara(r); f = max(0.8 if "animal" in P[r] else 0.6, min(1.0, h / H))   # bajitos: camara mas cerca y baja
+    a = (x + 3.0 * s * f, -10.6 * f, h + 0.7 * f); b = (x + 3.4 * s * f, -9.4 * f, h + 0.6 * f) if push else a
+    return dict(t0=t0, t1=t1, a=a, b=b, ta=(x, 0, h - 0.2), tb=(x, 0, h), lens=(30, 34), fstop=2.8)
 
 
 def wide(t0, t1):
     w = max(SP * (n - 1) + 8, 10)
-    d = w * 1.9
-    return dict(t0=t0, t1=t1, a=(0, -d - 4, 5.0), b=(0, -d, 4.6), ta=(0, 3, 3.4), tb=(0, 2, 3.4), lens=(20, 21), fstop=8)
+    f = max(0.55, min(1.0, max(cara(r) for r in R) / H))     # reparto bajito (ninos, mascotas): camara mas cerca y baja
+    d = w * 1.9 * f
+    return dict(t0=t0, t1=t1, a=(0, -d - 4 * f, 1.0 + 4.0 * f), b=(0, -d, 1.0 + 3.6 * f), ta=(0, 3 * f, 0.6 + 2.8 * f),
+                tb=(0, 2 * f, 0.6 + 2.8 * f), lens=(20, 21), fstop=8)
 
 
-def two(t0, t1, xs):
-    cx = sum(xs) / len(xs); w = max(xs) - min(xs) + 4
-    return dict(t0=t0, t1=t1, a=(cx, -w * 3.4, 3.8), b=(cx, -w * 2.7, 4.1), ta=(cx, 0, 3.6), tb=(cx, 0, 4.0),
-                lens=(28, 30), fstop=4)
+def two(t0, t1, xs, hs=(H, H)):
+    cx = sum(xs) / len(xs); w = max(xs) - min(xs) + 4; h = sum(hs) / len(hs)
+    return dict(t0=t0, t1=t1, a=(cx, -w * 3.4, h - 0.5), b=(cx, -w * 2.7, h - 0.2), ta=(cx, 0, h - 0.7),
+                tb=(cx, 0, h - 0.3), lens=(28, 30), fstop=4)
 
 
 def chunks(text):
@@ -81,17 +91,18 @@ for b in G["beats"]:
     beats.append(bb)
     if a == "entran":
         cams.append(wide(t, t + d))
-    elif a in ("ve", "habla", "reacciona", "salta"):
+    elif a in ("ve", "habla", "reacciona", "salta", "sonido"):
         r = b["quien"]
         cams.append(mcu_cam(r, t, t + d))
         if r not in tagged:
             tagged.add(r); tags.append(dict(t0=t, d=min(1.0, d), texto=P[r]["nombre"].upper(), color=P[r]["etiqueta"]))
     elif a == "chocan_manos":
         q = b.get("quienes") or R[:2]
-        cams.append(two(t, t + d, [X[q[0]], X[q[1]]]))
+        cams.append(two(t, t + d, [X[q[0]], X[q[1]]], [cara(q[0]), cara(q[1])]))
     elif a == "celebran":
         w = max(SP * (n - 1) + 6, 8)
-        cams.append(dict(t0=t, t1=t + d, a=(0, -w * 1.55, 2.4), b=(0, -w * 1.85, 3.0), ta=(0, 0, 4.6), tb=(0, 0, 5.0),
+        hc = max(cara(r) for r in R)
+        cams.append(dict(t0=t, t1=t + d, a=(0, -w * 1.55, 2.4), b=(0, -w * 1.85, 3.0), ta=(0, 0, hc + 0.3), tb=(0, 0, hc + 0.7),
                          lens=(22, 24), fstop=5.6))
     elif a in ("se_van", "pausa"):
         cams.append(wide(t, t + d))
@@ -107,7 +118,17 @@ for b in G["beats"]:
             sfx += [dict(t=t + o, f=f, v=vol, d=dm, ms=ms) for o, f, vol, dm, ms in SFX["risa"]]
     if a == "reacciona" and b.get("emocion") == "risa":
         sfx += [dict(t=t + o, f=f, v=vol, d=dm, ms=ms) for o, f, vol, dm, ms in SFX["risa"]]
+    if a == "entran" and G["hora"] != "dia":            # de tarde/noche: grillos en vez de pajaros
+        if os.path.exists(os.path.join(C.REPERTORIO, "sonidos", "grillos.mp3")):
+            sfx.append(dict(t=round(t, 3), f="grillos", v=0.3 if G["hora"] == "noche" else 0.15, d=None, ms=0))
+    if a == "sonido":                                   # la mascota hace su sonido (ladrido, maullido, cuac...)
+        sfx.append(dict(t=round(t + 0.05, 3), f=P[b["quien"]]["animal"]["sonido"], v=0.8, d=None, ms=0))
+    if a == "celebran":                                 # las mascotas celebran con su sonido
+        for k, r in enumerate(x for x in R if "animal" in P[x]):
+            sfx.append(dict(t=round(t + 0.35 + 0.25 * k, 3), f=P[r]["animal"]["sonido"], v=0.6, d=None, ms=0))
     for o, f, vol, dm, ms in SFX.get(a, []):
+        if f == "pajaros" and G["hora"] != "dia":
+            continue
         if o < d + 1.0:
             sfx.append(dict(t=round(t + o, 3), f=f, v=vol, d=dm, ms=ms))
     t += d
@@ -120,7 +141,7 @@ caps.sort(key=lambda c: c["t0"])
 for i in range(len(caps) - 1):
     caps[i]["d"] = round(min(caps[i]["d"], caps[i + 1]["t0"] - caps[i]["t0"]), 3)
 fin = G.get("texto_final")
-plan = dict(slug=G["slug"], titulo=G.get("titulo", ""), texto_final=fin, escenario=G["escenario"],
+plan = dict(slug=G["slug"], titulo=G.get("titulo", ""), texto_final=fin, escenario=G["escenario"], hora=G["hora"],
             musica=G.get("musica", "parque_alegre"), end=END, reparto=R,
             pos={r: [X[r], 0, 0] for r in R}, rest=REST, beats=beats, cams=cams, caps=caps, tags=tags, sfx=sfx,
             duck=duck, voz={k: dict(t=next(b["t0"] for b in beats if b["id"] == k), dur=v["dur"]) for k, v in VOZ.items()

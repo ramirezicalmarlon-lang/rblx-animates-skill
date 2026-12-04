@@ -1,13 +1,409 @@
 {
-  "_doc": "Ficha de cada personaje: cuerpo 3D del kit (role de kit/rbx/cast.py), recoloreado por material (clave = trozo del nombre del material, valor = color), objetos a ocultar, color de su etiqueta y su voz (id en voces_qwen.json). Para un personaje nuevo: copia una ficha, cambia colores y añade su voz en voces_qwen.json + gen_voces.py. 'escala' = estatura relativa (1 = niño de 12).",
-  "rai": {"nombre": "Rai", "role": "host", "colores": {"harry_jacket": "#d93a3a", "harry_rib": "#a82424", "harry_snap": "#d93a3a", "hair_harry": "#2a1a12"}, "ocultar": ["patch", "_snap"], "etiqueta": "#ff5a5a", "voz": "rai"},
-  "ale": {"nombre": "Ale", "role": "bestie", "colores": {"ty_navy2": "#1f6fb4", "ty_navy": "#2f8fe0"}, "ocultar": ["_board"], "etiqueta": "#4dabff", "voz": "ale"},
-  "luna": {"nombre": "Luna", "role": "crush", "colores": {}, "ocultar": [], "etiqueta": "#ff7ab6", "voz": "luna"},
-  "vale": {"nombre": "Vale", "role": "crush", "colores": {"luna_shirt": "#b48cf0", "luna_skirt": "#6b3fb8", "luna_pleat": "#6b3fb8", "luna_denim": "#6b3fb8", "hair_luna": "#e0a040"}, "ocultar": [], "etiqueta": "#a070ff", "voz": "vale", "escala": 0.86},
-  "tono": {"nombre": "Toño", "role": "bestie", "colores": {"ty_navy2": "#2c7d39", "ty_navy": "#3faa4f", "hair_tyler": "#1a1410"}, "ocultar": ["_board"], "etiqueta": "#3fbf55", "voz": "tono", "escala": 0.93},
-  "mama": {"nombre": "Mamá Rosa", "role": "mom", "colores": {}, "ocultar": ["coffee", "mug"], "etiqueta": "#2fb5a8", "voz": "mama", "escala": 1.04},
-  "papa": {"nombre": "Papá Ricardo", "role": "dad", "colores": {}, "ocultar": [], "etiqueta": "#d9762b", "voz": "papa", "escala": 1.06},
-  "abuelo": {"nombre": "Abuelo Otto", "role": "grandpa", "colores": {}, "ocultar": [], "etiqueta": "#8a6a52", "voz": "abuelo", "escala": 0.97},
-  "abuela": {"nombre": "Abuela Perla", "role": "grandma", "colores": {}, "ocultar": ["needle", "yarn"], "etiqueta": "#b07cd8", "voz": "abuela", "escala": 0.95},
-  "alcalde": {"nombre": "Alcalde Bigotes", "role": "mayor", "colores": {}, "ocultar": [], "etiqueta": "#d4a017", "voz": "alcalde", "escala": 1.08}
+ "_doc": "Ficha de cada personaje: cuerpo 3D del kit (role de kit/rbx/cast.py), recoloreado por material (clave = trozo del nombre del material, valor = color), objetos a ocultar, color de su etiqueta y su voz (id en voces_qwen.json). Para un personaje nuevo: copia una ficha, cambia colores y añade su voz en voces_qwen.json + gen_voces.py. 'escala' = estatura relativa (1 = niño de 12). Niños: 'nino' = ficha del constructor estudio/ninos.py (cara, piel, pelo, ropa, accesorios). Mascotas: 'animal' = ficha de estudio/animales.py.",
+ "rai": {
+  "nombre": "Rai",
+  "role": "host",
+  "colores": {
+   "harry_jacket": "#d93a3a",
+   "harry_rib": "#a82424",
+   "harry_snap": "#d93a3a",
+   "hair_harry": "#2a1a12"
+  },
+  "ocultar": [
+   "patch",
+   "_snap"
+  ],
+  "etiqueta": "#ff5a5a",
+  "voz": "rai"
+ },
+ "ale": {
+  "nombre": "Ale",
+  "role": "bestie",
+  "colores": {
+   "ty_navy2": "#1f6fb4",
+   "ty_navy": "#2f8fe0"
+  },
+  "ocultar": [
+   "_board"
+  ],
+  "etiqueta": "#4dabff",
+  "voz": "ale"
+ },
+ "luna": {
+  "nombre": "Luna",
+  "role": "crush",
+  "colores": {},
+  "ocultar": [],
+  "etiqueta": "#ff7ab6",
+  "voz": "luna"
+ },
+ "vale": {
+  "nombre": "Vale",
+  "role": "crush",
+  "colores": {
+   "luna_shirt": "#b48cf0",
+   "luna_skirt": "#6b3fb8",
+   "luna_pleat": "#6b3fb8",
+   "luna_denim": "#6b3fb8",
+   "hair_luna": "#e0a040"
+  },
+  "ocultar": [],
+  "etiqueta": "#a070ff",
+  "voz": "vale",
+  "escala": 0.86
+ },
+ "tono": {
+  "nombre": "Toño",
+  "role": "bestie",
+  "colores": {
+   "ty_navy2": "#2c7d39",
+   "ty_navy": "#3faa4f",
+   "hair_tyler": "#1a1410"
+  },
+  "ocultar": [
+   "_board"
+  ],
+  "etiqueta": "#3fbf55",
+  "voz": "tono",
+  "escala": 0.93
+ },
+ "mama": {
+  "nombre": "Mamá Rosa",
+  "role": "mom",
+  "colores": {},
+  "ocultar": [
+   "coffee",
+   "mug"
+  ],
+  "etiqueta": "#2fb5a8",
+  "voz": "mama",
+  "escala": 1.04
+ },
+ "papa": {
+  "nombre": "Papá Ricardo",
+  "role": "dad",
+  "colores": {},
+  "ocultar": [],
+  "etiqueta": "#d9762b",
+  "voz": "papa",
+  "escala": 1.06
+ },
+ "abuelo": {
+  "nombre": "Abuelo Otto",
+  "role": "grandpa",
+  "colores": {},
+  "ocultar": [],
+  "etiqueta": "#8a6a52",
+  "voz": "abuelo",
+  "escala": 0.97
+ },
+ "abuela": {
+  "nombre": "Abuela Perla",
+  "role": "grandma",
+  "colores": {},
+  "ocultar": [
+   "needle",
+   "yarn"
+  ],
+  "etiqueta": "#b07cd8",
+  "voz": "abuela",
+  "escala": 0.95
+ },
+ "alcalde": {
+  "nombre": "Alcalde Bigotes",
+  "role": "mayor",
+  "colores": {},
+  "ocultar": [],
+  "etiqueta": "#d4a017",
+  "voz": "alcalde",
+  "escala": 1.08
+ },
+ "mateo": {
+  "nombre": "Mateo",
+  "nino": {
+   "cara": "tyler",
+   "piel": "#f1c9a5",
+   "pelo": "despeinado",
+   "pelo_color": "#5a3520",
+   "arriba": "camiseta",
+   "color1": "#ffd23a",
+   "color2": "#e8452c",
+   "estampado": "estrella",
+   "abajo": "shorts",
+   "color_abajo": "#2f6fd0",
+   "zapatos": "#e8452c"
+  },
+  "colores": {},
+  "ocultar": [],
+  "etiqueta": "#ff9f1c",
+  "voz": "mateo",
+  "escala": 0.74
+ },
+ "sofi": {
+  "nombre": "Sofi",
+  "nino": {
+   "cara": "anime_cafe",
+   "piel": "#e8b48c",
+   "pelo": "coletas",
+   "pelo_color": "#1c1414",
+   "arriba": "vestido",
+   "color1": "#ff7ab6",
+   "color2": "#ffffff",
+   "abajo": "falda",
+   "zapatos": "#ff4f8f",
+   "accesorios": [
+    "lazo:#ff3f8a"
+   ]
+  },
+  "colores": {},
+  "ocultar": [],
+  "etiqueta": "#ff5fa2",
+  "voz": "sofi",
+  "escala": 0.7
+ },
+ "leo": {
+  "nombre": "Leo",
+  "nino": {
+   "cara": "harry",
+   "piel": "#8d5a3b",
+   "pelo": "rizado",
+   "pelo_color": "#1e1410",
+   "arriba": "overol",
+   "color1": "#3c9a4a",
+   "color2": "#ff8a3c",
+   "abajo": "pantalon",
+   "zapatos": "#3a3a40",
+   "accesorios": [
+    "gafas:#2a2a30"
+   ]
+  },
+  "colores": {},
+  "ocultar": [],
+  "etiqueta": "#3fbf55",
+  "voz": "leo",
+  "escala": 0.78
+ },
+ "cami": {
+  "nombre": "Cami",
+  "nino": {
+   "cara": "anime_ambar",
+   "piel": "#6b4029",
+   "pelo": "chongo",
+   "pelo_color": "#140e0c",
+   "arriba": "sueter",
+   "color1": "#ff8a3c",
+   "color2": "#fff6e6",
+   "abajo": "falda",
+   "color_abajo": "#7b4fc8",
+   "zapatos": "#7b4fc8",
+   "accesorios": [
+    "lazo:#ffd23a"
+   ]
+  },
+  "colores": {},
+  "ocultar": [],
+  "etiqueta": "#ff8a3c",
+  "voz": "cami",
+  "escala": 0.82
+ },
+ "nico": {
+  "nombre": "Nico",
+  "nino": {
+   "cara": "tyler",
+   "piel": "#f6d5bb",
+   "pelo": "fleco",
+   "pelo_color": "#e8b850",
+   "arriba": "rayas",
+   "color1": "#2f7fe0",
+   "color2": "#ffffff",
+   "abajo": "pantalon",
+   "color_abajo": "#c9b48a",
+   "zapatos": "#e8452c",
+   "accesorios": [
+    "gorra:#e23b3b"
+   ]
+  },
+  "colores": {},
+  "ocultar": [],
+  "etiqueta": "#4dabff",
+  "voz": "nico",
+  "escala": 0.66
+ },
+ "isa": {
+  "nombre": "Isa",
+  "nino": {
+   "cara": "anime_azul",
+   "piel": "#f3d3b8",
+   "pelo": "cola",
+   "pelo_color": "#e9c25a",
+   "arriba": "sudadera",
+   "color1": "#8a5ad8",
+   "color2": "#c9a8ff",
+   "abajo": "shorts",
+   "color_abajo": "#5a5f6e",
+   "zapatos": "#ffffff",
+   "accesorios": [
+    "lazo:#8a5ad8"
+   ]
+  },
+  "colores": {},
+  "ocultar": [],
+  "etiqueta": "#9a6bff",
+  "voz": "isa",
+  "escala": 0.74
+ },
+ "tomas": {
+  "nombre": "Tomás",
+  "nino": {
+   "cara": "harry",
+   "piel": "#d9a57c",
+   "pelo": "fleco",
+   "pelo_color": "#121214",
+   "arriba": "sueter",
+   "color1": "#263c78",
+   "color2": "#ffffff",
+   "abajo": "pantalon",
+   "color_abajo": "#6b7080",
+   "zapatos": "#5a3a2a",
+   "accesorios": [
+    "mochila:#e8762b"
+   ]
+  },
+  "colores": {},
+  "ocultar": [],
+  "etiqueta": "#3a5fa8",
+  "voz": "tomas",
+  "escala": 0.86
+ },
+ "lucia": {
+  "nombre": "Lucía",
+  "nino": {
+   "cara": "anime_verde",
+   "piel": "#fbe0cc",
+   "pelo": "largo",
+   "pelo_color": "#c2461e",
+   "arriba": "camiseta",
+   "color1": "#2ec4b6",
+   "color2": "#ffffff",
+   "estampado": "corazon",
+   "color_estampa": "#ff4f6d",
+   "abajo": "falda",
+   "color_abajo": "#ffd23a",
+   "zapatos": "#ff4f6d",
+   "accesorios": [
+    "diadema:#ff4f6d"
+   ]
+  },
+  "colores": {},
+  "ocultar": [],
+  "etiqueta": "#2ec4b6",
+  "voz": "lucia",
+  "escala": 0.78
+ },
+ "benja": {
+  "nombre": "Benja",
+  "nino": {
+   "cara": "tyler",
+   "piel": "#c98e64",
+   "pelo": "rapado",
+   "pelo_color": "#e6c36a",
+   "arriba": "camiseta",
+   "color1": "#8fd14f",
+   "color2": "#ffffff",
+   "estampado": "rayo",
+   "color_estampa": "#ffd23a",
+   "abajo": "shorts",
+   "color_abajo": "#ff8a3c",
+   "zapatos": "#2f6fd0"
+  },
+  "colores": {},
+  "ocultar": [],
+  "etiqueta": "#9be15d",
+  "voz": "benja",
+  "escala": 0.7
+ },
+ "maya": {
+  "nombre": "Maya",
+  "nino": {
+   "cara": "anime_violeta",
+   "piel": "#e0ac82",
+   "pelo": "dos_chongos",
+   "pelo_color": "#5a3520",
+   "arriba": "overol",
+   "color1": "#ffc93c",
+   "color2": "#ffffff",
+   "estampado": "flor",
+   "color_estampa": "#ff7ab6",
+   "abajo": "pantalon",
+   "zapatos": "#ff7ab6",
+   "accesorios": [
+    "lazo:#6ec6ff"
+   ]
+  },
+  "colores": {},
+  "ocultar": [],
+  "etiqueta": "#ffd23a",
+  "voz": "maya",
+  "escala": 0.66
+ },
+ "toby": {
+  "nombre": "Toby",
+  "animal": {
+   "especie": "perro",
+   "color": "#c98a4a",
+   "color2": "#f4e6d0",
+   "sonido": "ladrido"
+  },
+  "etiqueta": "#c98a4a",
+  "voz": "toby",
+  "escala": 1.0
+ },
+ "michi": {
+  "nombre": "Michi",
+  "animal": {
+   "especie": "gato",
+   "color": "#f0a040",
+   "color2": "#fff2dc",
+   "sonido": "maullido"
+  },
+  "etiqueta": "#f0a040",
+  "voz": "michi",
+  "escala": 1.0
+ },
+ "copito": {
+  "nombre": "Copito",
+  "animal": {
+   "especie": "conejo",
+   "color": "#f4f1ec",
+   "color2": "#ffc4d0",
+   "sonido": "conejo"
+  },
+  "etiqueta": "#ff8fb0",
+  "voz": "copito",
+  "escala": 1.0
+ },
+ "lalo": {
+  "nombre": "Lalo",
+  "animal": {
+   "especie": "pato",
+   "color": "#ffd23a",
+   "color2": "#ff9a1f",
+   "sonido": "cuac"
+  },
+  "etiqueta": "#ffd23a",
+  "voz": "lalo",
+  "escala": 1.0
+ },
+ "tula": {
+  "nombre": "Tula",
+  "animal": {
+   "especie": "tortuga",
+   "color": "#7ccf5a",
+   "color2": "#3f8a3a",
+   "sonido": "tortuga"
+  },
+  "etiqueta": "#5fbf4a",
+  "voz": "tula",
+  "escala": 1.0
+ }
 }

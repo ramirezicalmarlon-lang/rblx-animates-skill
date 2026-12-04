@@ -31,7 +31,8 @@ Para rehacer un paso: `--paso voces|plan|stills|musica|render|montaje`. Si cambi
 {
   "titulo": "RAI & ALE",                     // título animado al inicio ("" = sin título)
   "slug": "rai_ale_saludo",                  // nombre de archivos (opcional, sale del título)
-  "escenario": "parque",                     // por ahora: parque
+  "escenario": "calle",                      // calle | patio | parque (ver "Escenarios")
+  "hora": "noche",                           // dia | tarde | noche (por defecto dia); vale también "calle_noche"
   "musica": "parque_alegre",                 // pista de repertorio/musica, o un prompt en inglés para MusicGen
   "texto_final": "¡AMIGOS|PARA SIEMPRE!",    // texto de cierre ( | = salto de línea), opcional
   "reparto": ["rai", "ale"],                 // 1 a 4 ids de repertorio/personajes.json, de izquierda a derecha
@@ -55,6 +56,10 @@ Para rehacer un paso: `--paso voces|plan|stills|musica|render|montaje`. Si cambi
 - `celebran`: miran a cámara, saltan y saludan, con confeti y ovación.
 - `se_van`: salen caminando.
 - `pausa`: un respiro con plano general.
+- `sonido`: solo mascotas; ladra, maúlla, hace cuac... con su efecto (`animal.sonido` de su ficha).
+
+Todas las acciones valen también para mascotas: caminan a trote, saltan, chocan la pata con un niño, y en
+`habla`/`reacciona` mueven boca, orejas y cola según la emoción. Sus gestos `saludar`/`animar` levantan una pata.
 
 Opcionales en cualquier beat: `dur` (segundos, menos en `habla`, que dura lo que la voz), `pausa` (silencio
 tras un diálogo, por defecto 0,35), `tempo` (velocidad de la voz, p. ej. 1.1).
@@ -84,6 +89,47 @@ Si añades una acción con desplazamiento, usa `andar.andar`, `andar.girar`, `an
 `ch.walk` ni `acting.jump` (esos patinan o meten los pies en el suelo). El torso de estos muñecos es la cadera:
 girarlo o inclinarlo mueve también las piernas (`andar` ya lo compensa).
 
+## Escenarios (`vecindario.py`)
+
+Los personajes viven en un vecindario. Hay tres lugares, cada uno de día, tarde (atardecer) o noche:
+- `calle`: banqueta frente a casas de colores, con cercas blancas, buzones, árboles, faroles, autos y una señal de
+  "niños jugando".
+- `patio`: patio trasero con columpio, resbaladilla, arenero, caseta del perro, mesa con sombrilla y cerca de madera.
+- `parque`: el parque de siempre.
+
+En `tarde` el cielo pasa de naranja a morado, el sol está bajo y se encienden faroles y algunas ventanas. En `noche`
+hay luna, estrellas, todas las ventanas encendidas, faroles, luciérnagas y grillos en vez de pájaros. Las luces de
+relleno de los personajes cambian con la hora para que las caras se sigan viendo. Para un lugar nuevo, escribe una
+función en `vecindario.py` y añádela a `LUGARES` (en `vecindario.py` y en `common.py`).
+
+## Niños y mascotas (`ninos.py`, `animales.py`)
+
+- **10 niños** de 5 a 10 años: Mateo, Sofi, Leo, Cami, Nico, Isa, Tomás, Lucía, Benja y Maya. Tienen cabeza más
+  grande y menor estatura (`escala`). Su ficha lleva `"nino": {...}`:
+  - `cara`
+  - `piel`
+  - `pelo`: despeinado, fleco, rizado, coletas, cola, largo, chongo, dos_chongos o rapado.
+  - `pelo_color`
+  - `arriba`: camiseta, rayas, sudadera, sueter, vestido u overol.
+  - `abajo`: pantalon, shorts o falda.
+  - colores
+  - `estampado`: estrella, corazon, rayo o flor.
+  - `accesorio`: gafas, gorra, mono, diadema o mochila.
+  - `zapatos`
+- **5 mascotas:**
+
+  | Nombre | Animal | Cómo se mueve |
+  |---|---|---|
+  | Toby | perro | trota |
+  | Michi | gata | trota |
+  | Copito | conejo | avanza a saltitos |
+  | Lalo | pato | camina contoneándose en dos patas |
+  | Tula | tortuga | lenta |
+
+  Su ficha lleva `"animal": {"especie", "color", "color2", "sonido"}`. Las especies están en
+  `animales.ESPECIES`.
+- Todos tienen voz propia en `voces_qwen.json`. Escucha `repertorio/repertorio_ninos_mascotas.mp3` para oírlas.
+
 ## Personajes, voces, música y efectos
 
 Están en `repertorio/` (ver su README):
@@ -100,5 +146,5 @@ Están en `repertorio/` (ver su README):
 
 - **Nueva acción:** añádela en `common.ACCIONES`, en su duración y cámara en `plan.py`, y en su animación en
   `escena.py` (sección "acciones").
-- **Nuevo escenario:** escribe una función en `escena.py` y regístrala en `ESCENARIOS`.
+- **Nuevo escenario:** escribe una función en `vecindario.py` (ver "Escenarios").
 - **Cámaras:** los planos (`mcu_cam`, `wide`, `two`) están en `plan.py`.

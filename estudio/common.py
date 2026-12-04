@@ -12,13 +12,15 @@ HF = os.path.join(HOME_E, "hyperframes")
 TRABAJO = os.environ.get("ESTUDIO_TRABAJO", os.path.expanduser("~/estudio_trabajo"))
 FPS = 30
 
-ACCIONES = ("entran", "ve", "habla", "reacciona", "chocan_manos", "salta", "celebran", "se_van", "pausa")
+ACCIONES = ("entran", "ve", "habla", "reacciona", "chocan_manos", "salta", "celebran", "se_van", "pausa", "sonido")
 EMOCIONES = {  # emocion del guion -> (expresion al empezar, expresion de reposo) de rbx/acting.py
     "feliz": ("happy", "smile"), "emocionado": ("toothy", "grin"), "sorpresa": ("pop_shock", "gasp"),
     "triste": ("worried", "worried"), "enojado": ("angry", "angry"), "risa": ("joy", "grin"),
     "duda": ("confused", "confused"), "picaro": ("smug", "smug"), "miedo": ("scared", "worried"),
     "neutral": ("neutral", "neutral"), "orgulloso": ("smug_up", "smile"), "carinoso": ("content", "smile"),
 }
+LUGARES = ("calle", "patio", "parque")      # estudio/vecindario.py
+HORAS = ("dia", "tarde", "noche")
 GESTOS = ("saludar", "senalar", "encoger", "punos", "pensar", "manos_cabeza", "cruzar", "animar", "ninguno")
 
 
@@ -41,6 +43,14 @@ def load_guion(path):
     err = []
     g.setdefault("slug", re.sub(r"[^a-z0-9]+", "_", _plain(g.get("titulo", "video"))).strip("_"))
     g.setdefault("escenario", "parque")
+    # escenario: calle | patio | parque, con hora dia | tarde | noche ("calle_noche" o "hora": "noche")
+    e = _plain(g["escenario"]).replace(" ", "_")
+    lugar, _, hora = e.partition("_")
+    g["escenario"], g["hora"] = lugar, _plain(g.get("hora") or hora or "dia")
+    if lugar not in LUGARES:
+        err.append(f"escenario '{lugar}' ({', '.join(LUGARES)})")
+    if g["hora"] not in HORAS:
+        err.append(f"hora '{g['hora']}' ({', '.join(HORAS)})")
     g["reparto"] = [_plain(r) for r in g["reparto"]]
     for r in g["reparto"]:
         if r not in P:
@@ -67,6 +77,8 @@ def load_guion(path):
             b["gesto"] = _plain(b["gesto"]).replace(" ", "_")
             if b["gesto"] not in GESTOS:
                 err.append(f"beat {i}: gesto '{b['gesto']}' ({', '.join(GESTOS)})")
+        if b["accion"] == "sonido" and "animal" not in P.get(b.get("quien", ""), {}):
+            err.append(f"beat {i}: 'sonido' (ladrar, maullar...) es para mascotas; '{b.get('quien')}' no es una")
         if b["accion"] == "habla":
             if not b.get("texto") or "quien" not in b:
                 err.append(f"beat {i}: 'habla' necesita quien y texto")
