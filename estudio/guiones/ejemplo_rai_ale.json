@@ -1,0 +1,20 @@
+{
+  "titulo": "RAI & ALE",
+  "slug": "rai_ale_saludo",
+  "escenario": "parque",
+  "musica": "parque_alegre",
+  "texto_final": "¡AMIGOS|PARA SIEMPRE!",
+  "reparto": ["rai", "ale"],
+  "beats": [
+    {"accion": "entran"},
+    {"accion": "ve", "quien": "rai"},
+    {"accion": "ve", "quien": "ale"},
+    {"accion": "habla", "quien": "rai", "texto": "¡Ale! ¡Hola, amigo!", "emocion": "feliz", "gesto": "saludar"},
+    {"accion": "habla", "quien": "ale", "texto": "¡Rai! ¡Qué gusto verte!", "emocion": "feliz", "gesto": "saludar"},
+    {"accion": "chocan_manos", "quienes": ["rai", "ale"]},
+    {"accion": "habla", "quien": "rai", "texto": "¿Cómo estás?", "emocion": "feliz", "gesto": "encoger"},
+    {"accion": "habla", "quien": "ale", "texto": "¡Súper bien! ¿Jugamos un rato?", "emocion": "emocionado", "gesto": "punos"},
+    {"accion": "habla", "quien": "rai", "texto": "¡Claro que sí! ¡Vamos!", "emocion": "emocionado", "gesto": "punos"},
+    {"accion": "celebran"}
+  ]
+}

@@ -1,0 +1,102 @@
+{
+ "rai": {
+  "instruct": "Voz de un niño mexicano de 12 años. Aguda, brillante y alegre; habla rápido y con mucha energía, como si siempre estuviera sonriendo.",
+  "muestra": "¡Hola! Soy Rai. Me encanta correr, jugar y hacer nuevos amigos. ¿Vienes conmigo?"
+ },
+ "ale": {
+  "instruct": "Voz de un niño latino de 12 años. Tono medio-agudo, relajado y amable; habla tranquilo, con calidez y un toque de humor.",
+  "muestra": "¿Qué onda? Soy Ale. Yo soy el tranquilo del grupo... pero cuando hay que jugar, ¡voy con todo!"
+ },
+ "luna": {
+  "instruct": "Voz de una niña latina de 12 años. Segura de sí misma y un poco sarcástica; tono claro, habla con ritmo y entonación expresiva.",
+  "muestra": "Soy Luna. Y no, no voy a perder esta carrera. Nunca pierdo, ¿o sí?"
+ },
+ "vale": {
+  "instruct": "Voz de una niña pequeña de 8 años. Muy aguda, curiosa y emocionada; habla rápido, con preguntas y risitas.",
+  "muestra": "¡Hola, hola! Soy Vale. ¿Por qué el cielo es azul? ¿Y por qué los perros mueven la cola?"
+ },
+ "tono": {
+  "instruct": "Voz de un niño travieso de 10 años. Aguda y pícara; habla con picardía y entusiasmo, como quien prepara una broma.",
+  "muestra": "Je, je... Soy Toño. ¿Ves ese globo de agua? Pues no es para mí... ¡es para ti!"
+ },
+ "mama": {
+  "instruct": "Voz de una mujer latina de 38 años, mamá cariñosa pero firme. Cálida, tono medio, habla clara y con dulzura.",
+  "muestra": "Hola, cariño. Soy mamá Rosa. La cena está lista... ¡y nada de videojuegos hasta terminar la tarea!"
+ },
+ "papa": {
+  "instruct": "Voz de un hombre latino de 42 años, papá despistado y bonachón. Grave pero amigable, habla con humor y algo distraído.",
+  "muestra": "¡Hola, familia! Soy papá Ricardo. ¿Alguien ha visto mis llaves? ...Ah, estaban en mi mano."
+ },
+ "abuelo": {
+  "instruct": "Voz de un abuelo de 75 años. Grave, cálida y un poco rasposa; habla despacio, con pausas y sabiduría.",
+  "muestra": "Soy el abuelo Otto. Cuando yo tenía tu edad... caminábamos diez kilómetros para ir a la escuela."
+ },
+ "abuela": {
+  "instruct": "Voz de una abuela de 72 años. Dulce y un poco temblorosa, tono medio-agudo; habla despacio y con cariño, le encanta el chisme.",
+  "muestra": "Ay, mi amor, soy la abuela Perla. ¿Ya te contaron lo que pasó con la vecina? ¡Ven, siéntate!"
+ },
+ "alcalde": {
+  "instruct": "Voz de un hombre de 55 años, alcalde presumido y dramático. Muy grave y pomposa, habla lento y teatral, como en un discurso.",
+  "muestra": "¡Ciudadanos! Yo, el gran alcalde Bigotes, declaro este día... ¡el día más importante de la historia!"
+ },
+ "mateo": {
+  "instruct": "Voz de un niño de 7 años, muy aguda e infantil, energética y traviesa; habla rápido, entusiasmado, con risitas.",
+  "muestra": "¡Hola! ¡Soy Mateo! ¿Jugamos a las carreras? ¡Te apuesto a que llego primero!"
+ },
+ "sofi": {
+  "instruct": "Voz de una niña pequeña de 6 años, muy aguda, dulce y tierna; habla despacito y con cariño, un poco tímida.",
+  "muestra": "Hola... soy Sofi. Me gustan las flores rosadas y los abrazos. ¿Quieres ser mi amiga?"
+ },
+ "leo": {
+  "instruct": "Voz de un niño de 8 años, aguda y clara; curioso y listo, habla con asombro como si descubriera algo increíble.",
+  "muestra": "¡Wow! ¿Sabías que las tortugas pueden vivir cien años? Soy Leo, ¡y me encanta aprender!"
+ },
+ "cami": {
+  "instruct": "Voz de una niña de 9 años, aguda y segura; alegre, mandona en buen plan, habla con energía de líder.",
+  "muestra": "¡Muy bien, equipo! Soy Cami. Yo organizo el juego, ¿sí? ¡Todos a sus lugares!"
+ },
+ "nico": {
+  "instruct": "Voz de un niño muy pequeño de 5 años, muy aguda e infantil, ceceo ligero, emocionado y un poco atropellado.",
+  "muestra": "¡Yo también, yo también! Soy Nico... ¡y tengo una gorra roja nueva!"
+ },
+ "isa": {
+  "instruct": "Voz de una niña de 7 años, aguda y brillante; deportista y valiente, habla con entusiasmo y determinación.",
+  "muestra": "¡Soy Isa! ¡A que salto más alto que tú! ¡Vamos, vamos, a jugar!"
+ },
+ "tomas": {
+  "instruct": "Voz de un niño de 10 años, aguda pero un poco más grave que los pequeños; tranquilo, amable y responsable, como hermano mayor.",
+  "muestra": "Hola, soy Tomás. No se preocupen, yo los ayudo. ¡Juntos lo vamos a lograr!"
+ },
+ "lucia": {
+  "instruct": "Voz de una niña de 8 años, aguda y melodiosa; soñadora y creativa, habla con imaginación y emoción suave.",
+  "muestra": "Soy Lucía. ¿Y si el parque fuera un castillo mágico? ¡Imagínalo conmigo!"
+ },
+ "benja": {
+  "instruct": "Voz de un niño de 6 años, aguda, juguetona y graciosa; habla con mucha risa y picardía.",
+  "muestra": "¡Jajaja! ¡Soy Benja! ¿Quieres escuchar un chiste? ¡Es buenísimo!"
+ },
+ "maya": {
+  "instruct": "Voz de una niña muy pequeña de 5 años, muy aguda y risueña; habla cantadito, feliz y llena de energía.",
+  "muestra": "¡Hola, hola! Soy Maya. ¡Me gustan los patitos y los colores amarillos!"
+ },
+ "toby": {
+  "instruct": "Voz de caricatura de un perrito juguetón: masculina juvenil, aguda, ronquita y muy entusiasta; habla rápido, jadeando de emoción.",
+  "muestra": "¡Guau! ¡Soy Toby! ¿Juegas conmigo a la pelota? ¡Porfa, porfa, porfa!"
+ },
+ "michi": {
+  "instruct": "Voz de caricatura de una gatita joven: femenina, aguda y suave, coqueta y un poco presumida; habla despacito alargando las vocales, como ronroneando.",
+  "muestra": "Miaaau... soy Michi. Me encanta dormir al sol... y que me rasquen las orejitas."
+ },
+ "copito": {
+  "instruct": "Voz de caricatura de un conejito: muy aguda, rápida y nerviosa, tierna; habla a saltitos con mucha energía.",
+  "muestra": "¡Hola-hola! ¡Soy Copito! ¿Tienes zanahorias? ¡Me encantan las zanahorias!"
+ },
+ "lalo": {
+  "instruct": "Voz de caricatura de un patito: masculina juvenil, aguda y nasal, graciosa y despistada; habla claro y alegre, con chispa cómica.",
+  "muestra": "¡Cuac! ¡Soy Lalo, el pato! Ups... me perdí otra vez. ¿Dónde está el estanque?"
+ },
+ "tula": {
+  "instruct": "Voz de caricatura de una tortuga abuelita: femenina, cálida y sabia, habla muy despacio y con calma, con dulzura.",
+  "muestra": "Hoooola, pequeños... soy Tula. Despacito... se llega lejos. Ya verán."
+ }
+}

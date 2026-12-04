@@ -1,0 +1,5 @@
+[{"id":"r1","quien":"rai","texto":"¡Ale! ¡Hola, amigo!"},
+ {"id":"a1","quien":"ale","texto":"¡Rai! ¡Qué gusto verte!"},
+ {"id":"r2","quien":"rai","texto":"¿Cómo estás?"},
+ {"id":"a2","quien":"ale","texto":"¡Súper bien! ¿Jugamos un rato?"},
+ {"id":"r3","quien":"rai","texto":"¡Claro que sí! ¡Vamos!"}]

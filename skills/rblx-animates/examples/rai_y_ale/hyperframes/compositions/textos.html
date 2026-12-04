@@ -1,0 +1,52 @@
+<template>
+  <style>
+    @font-face { font-family: "Bangers"; src: url("assets/fonts/Bangers-Regular.ttf"); }
+    #root { position: absolute; inset: 0; font-family: "Bangers", sans-serif; }
+    #root .clip { position: absolute; left: 110px; right: 110px; text-align: center; }
+    #root span { display: inline-block; -webkit-text-stroke: 14px #0a0a0a; paint-order: stroke fill;
+                  text-shadow: 6px 9px 0 rgba(0,0,0,0.55); letter-spacing: 2px; }
+    .titulo { top: 420px; } .titulo span { font-size: 190px; color: #ffd23a; }
+    .sub { top: 1060px; } .sub span { font-size: 100px; color: #fff; }
+    .sub span.y { color: #ffd23a; }
+    .etiqueta { top: 1180px; text-align: left !important; padding-left: 0; }
+    .etiqueta span { font-size: 86px; color: #fff; -webkit-text-stroke: 8px #0a0a0a; padding: 6px 34px 0;
+                      border: 7px solid #0a0a0a; border-radius: 26px; text-shadow: none; }
+    .etiqueta span.rojo { background: #ff5a5a; } .etiqueta span.azul { background: #4dabff; }
+    .fin { top: 400px; } .fin span { font-size: 118px; line-height: 1.02; color: #ffd23a; }
+  </style>
+  <div id="root" data-composition-id="textos" data-width="1080" data-height="1920">
+        <div id="tx-titulo" class="clip titulo" data-start="0.25" data-duration="3.1"><span>RAI &amp; ALE</span></div>
+    <div id="tx-rai" class="clip etiqueta" data-start="3.45" data-duration="0.85"><span class="rojo">RAI</span></div>
+    <div id="tx-ale" class="clip etiqueta" data-start="4.3" data-duration="0.9"><span class="azul">ALE</span></div>
+    <div id="tx-c1" class="clip sub" data-start="5.2" data-duration="0.8"><span class="y">¡ALE!</span></div>
+    <div id="tx-c2" class="clip sub" data-start="6.0" data-duration="1.05"><span class="w">¡HOLA, AMIGO!</span></div>
+    <div id="tx-c3" class="clip sub" data-start="7.1" data-duration="0.65"><span class="y">¡RAI!</span></div>
+    <div id="tx-c4" class="clip sub" data-start="7.75" data-duration="0.95"><span class="w">¡QUÉ GUSTO VERTE!</span></div>
+    <div id="tx-c5" class="clip sub" data-start="10.4" data-duration="0.8"><span class="w">¿CÓMO ESTÁS?</span></div>
+    <div id="tx-c6" class="clip sub" data-start="11.4" data-duration="0.95"><span class="y">¡SÚPER BIEN!</span></div>
+    <div id="tx-c7" class="clip sub" data-start="12.35" data-duration="1.3"><span class="w">¿JUGAMOS UN RATO?</span></div>
+    <div id="tx-c8" class="clip sub" data-start="13.9" data-duration="0.85"><span class="y">¡CLARO QUE SÍ!</span></div>
+    <div id="tx-c9" class="clip sub" data-start="14.75" data-duration="0.7"><span class="w">¡VAMOS!</span></div>
+    <div id="tx-fin" class="clip fin" data-start="15.7" data-duration="3.8"><span>¡AMIGOS<br/>PARA SIEMPRE!</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#tx-titulo span",{scale:0,rotation:-8},{scale:1,rotation:0,duration:0.45,ease:"back.out(2.2)"},0.25);
+    tl.to("#tx-titulo span",{scale:1.06,duration:0.5,yoyo:true,repeat:3,ease:"sine.inOut"},0.75);
+    tl.to("#tx-titulo span",{scale:0,duration:0.18,ease:"back.in(2)"},3.15);
+    tl.fromTo("#tx-rai span",{x:-260,opacity:0},{x:0,opacity:1,duration:0.22,ease:"power3.out"},3.45);
+    tl.fromTo("#tx-ale span",{x:-260,opacity:0},{x:0,opacity:1,duration:0.22,ease:"power3.out"},4.3);
+    tl.fromTo("#tx-c1 span",{scale:0.55},{scale:1,duration:0.2,ease:"back.out(3)"},5.2);
+    tl.fromTo("#tx-c2 span",{scale:0.55},{scale:1,duration:0.2,ease:"back.out(3)"},6.0);
+    tl.fromTo("#tx-c3 span",{scale:0.55},{scale:1,duration:0.2,ease:"back.out(3)"},7.1);
+    tl.fromTo("#tx-c4 span",{scale:0.55},{scale:1,duration:0.2,ease:"back.out(3)"},7.75);
+    tl.fromTo("#tx-c5 span",{scale:0.55},{scale:1,duration:0.2,ease:"back.out(3)"},10.4);
+    tl.fromTo("#tx-c6 span",{scale:0.55},{scale:1,duration:0.2,ease:"back.out(3)"},11.4);
+    tl.fromTo("#tx-c7 span",{scale:0.55},{scale:1,duration:0.2,ease:"back.out(3)"},12.35);
+    tl.fromTo("#tx-c8 span",{scale:0.55},{scale:1,duration:0.2,ease:"back.out(3)"},13.9);
+    tl.fromTo("#tx-c9 span",{scale:0.55},{scale:1,duration:0.2,ease:"back.out(3)"},14.75);
+    tl.fromTo("#tx-fin span",{scale:0,rotation:6},{scale:1,rotation:0,duration:0.5,ease:"back.out(2.4)"},15.7);
+    tl.to("#tx-fin span",{scale:1.07,duration:0.45,yoyo:true,repeat:5,ease:"sine.inOut"},16.25);
+    window.__timelines["textos"] = tl;
+  </script>
+</template>
