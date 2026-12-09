@@ -1,0 +1,128 @@
+{
+ "_doc": "Voz de cada personaje en VoiceStudio: motor (voxcpm2|cosyvoice, Apache-2.0), muestra de referencia y su texto. Provisional: clona las muestras Qwen hasta elegir las definitivas.",
+ "rai": {
+  "motor": "voxcpm2",
+  "archivo": "voces/rai.mp3",
+  "muestra": "¡Hola! Soy Rai. Me encanta correr, jugar y hacer nuevos amigos. ¿Vienes conmigo?"
+ },
+ "ale": {
+  "motor": "voxcpm2",
+  "archivo": "voces/ale.mp3",
+  "muestra": "¿Qué onda? Soy Ale. Yo soy el tranquilo del grupo... pero cuando hay que jugar, ¡voy con todo!"
+ },
+ "luna": {
+  "motor": "voxcpm2",
+  "archivo": "voces/luna.mp3",
+  "muestra": "Soy Luna. Y no, no voy a perder esta carrera. Nunca pierdo, ¿o sí?"
+ },
+ "vale": {
+  "motor": "voxcpm2",
+  "archivo": "voces/vale.mp3",
+  "muestra": "¡Hola, hola! Soy Vale. ¿Por qué el cielo es azul? ¿Y por qué los perros mueven la cola?"
+ },
+ "tono": {
+  "motor": "voxcpm2",
+  "archivo": "voces/tono.mp3",
+  "muestra": "Je, je... Soy Toño. ¿Ves ese globo de agua? Pues no es para mí... ¡es para ti!"
+ },
+ "mama": {
+  "motor": "voxcpm2",
+  "archivo": "voces/mama.mp3",
+  "muestra": "Hola, cariño. Soy mamá Rosa. La cena está lista... ¡y nada de videojuegos hasta terminar la tarea!"
+ },
+ "papa": {
+  "motor": "voxcpm2",
+  "archivo": "voces/papa.mp3",
+  "muestra": "¡Hola, familia! Soy papá Ricardo. ¿Alguien ha visto mis llaves? ...Ah, estaban en mi mano."
+ },
+ "abuelo": {
+  "motor": "voxcpm2",
+  "archivo": "voces/abuelo.mp3",
+  "muestra": "Soy el abuelo Otto. Cuando yo tenía tu edad... caminábamos diez kilómetros para ir a la escuela."
+ },
+ "abuela": {
+  "motor": "voxcpm2",
+  "archivo": "voces/abuela.mp3",
+  "muestra": "Ay, mi amor, soy la abuela Perla. ¿Ya te contaron lo que pasó con la vecina? ¡Ven, siéntate!"
+ },
+ "alcalde": {
+  "motor": "voxcpm2",
+  "archivo": "voces/alcalde.mp3",
+  "muestra": "¡Ciudadanos! Yo, el gran alcalde Bigotes, declaro este día... ¡el día más importante de la historia!"
+ },
+ "mateo": {
+  "motor": "voxcpm2",
+  "archivo": "voces/mateo.mp3",
+  "muestra": "¡Hola! ¡Soy Mateo! ¿Jugamos a las carreras? ¡Te apuesto a que llego primero!"
+ },
+ "sofi": {
+  "motor": "voxcpm2",
+  "archivo": "voces/sofi.mp3",
+  "muestra": "Hola... soy Sofi. Me gustan las flores rosadas y los abrazos. ¿Quieres ser mi amiga?"
+ },
+ "leo": {
+  "motor": "voxcpm2",
+  "archivo": "voces/leo.mp3",
+  "muestra": "¡Wow! ¿Sabías que las tortugas pueden vivir cien años? Soy Leo, ¡y me encanta aprender!"
+ },
+ "cami": {
+  "motor": "voxcpm2",
+  "archivo": "voces/cami.mp3",
+  "muestra": "¡Muy bien, equipo! Soy Cami. Yo organizo el juego, ¿sí? ¡Todos a sus lugares!"
+ },
+ "nico": {
+  "motor": "voxcpm2",
+  "archivo": "voces/nico.mp3",
+  "muestra": "¡Yo también, yo también! Soy Nico... ¡y tengo una gorra roja nueva!"
+ },
+ "isa": {
+  "motor": "voxcpm2",
+  "archivo": "voces/isa.mp3",
+  "muestra": "¡Soy Isa! ¡A que salto más alto que tú! ¡Vamos, vamos, a jugar!"
+ },
+ "tomas": {
+  "motor": "voxcpm2",
+  "archivo": "voces/tomas.mp3",
+  "muestra": "Hola, soy Tomás. No se preocupen, yo los ayudo. ¡Juntos lo vamos a lograr!"
+ },
+ "lucia": {
+  "motor": "voxcpm2",
+  "archivo": "voces/lucia.mp3",
+  "muestra": "Soy Lucía. ¿Y si el parque fuera un castillo mágico? ¡Imagínalo conmigo!"
+ },
+ "benja": {
+  "motor": "voxcpm2",
+  "archivo": "voces/benja.mp3",
+  "muestra": "¡Jajaja! ¡Soy Benja! ¿Quieres escuchar un chiste? ¡Es buenísimo!"
+ },
+ "maya": {
+  "motor": "voxcpm2",
+  "archivo": "voces/maya.mp3",
+  "muestra": "¡Hola, hola! Soy Maya. ¡Me gustan los patitos y los colores amarillos!"
+ },
+ "toby": {
+  "motor": "voxcpm2",
+  "archivo": "voces/toby.mp3",
+  "muestra": "¡Guau! ¡Soy Toby! ¿Juegas conmigo a la pelota? ¡Porfa, porfa, porfa!"
+ },
+ "michi": {
+  "motor": "voxcpm2",
+  "archivo": "voces/michi.mp3",
+  "muestra": "Miaaau... soy Michi. Me encanta dormir al sol... y que me rasquen las orejitas."
+ },
+ "copito": {
+  "motor": "voxcpm2",
+  "archivo": "voces/copito.mp3",
+  "muestra": "¡Hola-hola! ¡Soy Copito! ¿Tienes zanahorias? ¡Me encantan las zanahorias!"
+ },
+ "lalo": {
+  "motor": "voxcpm2",
+  "archivo": "voces/lalo.mp3",
+  "muestra": "¡Cuac! ¡Soy Lalo, el pato! Ups... me perdí otra vez. ¿Dónde está el estanque?"
+ },
+ "tula": {
+  "motor": "voxcpm2",
+  "archivo": "voces/tula.mp3",
+  "muestra": "Hoooola, pequeños... soy Tula. Despacito... se llega lejos. Ya verán."
+ }
+}
