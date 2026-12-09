@@ -1,0 +1,20 @@
+{
+  "titulo": "MATEO, SOFI & TOBY",
+  "slug": "ninos_mascotas",
+  "escenario": "calle",
+  "hora": "tarde",
+  "musica": "parque_alegre",
+  "texto_final": "¡A JUGAR!",
+  "reparto": ["mateo", "toby", "sofi"],
+  "beats": [
+    {"accion": "entran"},
+    {"accion": "ve", "quien": "toby"},
+    {"accion": "sonido", "quien": "toby"},
+    {"accion": "habla", "quien": "mateo", "texto": "¡Mira, Sofi! ¡Toby quiere jugar!", "emocion": "emocionado", "gesto": "senalar"},
+    {"accion": "habla", "quien": "sofi", "texto": "¡Hola, Toby! ¿Quieres tu pelota?", "emocion": "carinoso", "gesto": "saludar"},
+    {"accion": "habla", "quien": "toby", "texto": "¡Guau! ¡Sí, sí, sí! ¡Vamos a jugar!", "emocion": "emocionado", "gesto": "saludar"},
+    {"accion": "reacciona", "quien": "sofi", "emocion": "risa"},
+    {"accion": "chocan_manos", "quienes": ["mateo", "toby"]},
+    {"accion": "celebran"}
+  ]
+}

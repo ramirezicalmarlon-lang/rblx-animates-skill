@@ -1,0 +1,18 @@
+{
+  "titulo": "LUNA, VALE & TOÑO",
+  "slug": "luna_vale_tono",
+  "escenario": "parque",
+  "musica": "parque_alegre",
+  "texto_final": "¡A JUGAR!",
+  "reparto": ["luna", "vale", "tono"],
+  "beats": [
+    {"accion": "entran"},
+    {"accion": "ve", "quien": "vale"},
+    {"accion": "habla", "quien": "vale", "texto": "¡Luna! ¡Mira, es Toño!", "emocion": "emocionado", "gesto": "senalar"},
+    {"accion": "habla", "quien": "luna", "texto": "¿Toño? ¿Y tú qué haces aquí?", "emocion": "duda", "gesto": "encoger"},
+    {"accion": "habla", "quien": "tono", "texto": "¡Vine a jugar con ustedes!", "emocion": "feliz", "gesto": "saludar"},
+    {"accion": "reacciona", "quien": "vale", "emocion": "risa"},
+    {"accion": "chocan_manos", "quienes": ["vale", "tono"]},
+    {"accion": "celebran"}
+  ]
+}

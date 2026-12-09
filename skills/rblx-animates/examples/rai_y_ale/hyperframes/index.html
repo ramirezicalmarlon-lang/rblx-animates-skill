@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { width: 100%; height: 100%; position: relative; }
+      #escena { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: contain; z-index: 1; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="19.5" data-width="1080" data-height="1920">
+      <!-- Animacion 3D de Blender (sin textos ni sonido) -->
+      <video id="escena" class="clip" src="assets/video/rai_ale_raw.mp4" data-start="0" data-duration="19.5"
+             data-track-index="0" muted playsinline></video>
+
+      <!-- Textos: titulo, nombres, subtitulos, cierre -->
+      <div id="textos" data-composition-id="textos" data-composition-src="compositions/textos.html"
+           data-start="0" data-duration="19.5" data-track-index="1" data-track-kind="captions"
+           data-width="1080" data-height="1920" style="z-index: 2"></div>
+
+      <!-- Voces (Qwen3-TTS, voces del repertorio) -->
+      <audio id="v-r1" class="clip" src="assets/voz/r1.wav" data-start="5.2" data-duration="1.86" data-track-index="2" data-volume="1"></audio>
+      <audio id="v-a1" class="clip" src="assets/voz/a1.wav" data-start="7.1" data-duration="1.66" data-track-index="2" data-volume="1"></audio>
+      <audio id="v-r2" class="clip" src="assets/voz/r2.wav" data-start="10.4" data-duration="0.87" data-track-index="2" data-volume="1"></audio>
+      <audio id="v-a2" class="clip" src="assets/voz/a2.wav" data-start="11.4" data-duration="2.02" data-track-index="2" data-volume="1"></audio>
+      <audio id="v-r3" class="clip" src="assets/voz/r3.wav" data-start="13.9" data-duration="1.56" data-track-index="2" data-volume="1"></audio>
+
+      <!-- Musica (MusicGen via HyperFrames), baja cuando hablan -->
+      <audio id="musica" class="clip" src="assets/bgm/musica.wav" data-start="0" data-duration="19.5"
+             data-track-index="3" data-volume="1" data-fade-in="0.3" data-fade-out="1.2"
+             data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0.32},{"t":3.3,"v":0.32},{"t":3.45,"v":0.14},{"t":5.0,"v":0.12},{"t":8.75,"v":0.12},{"t":8.9,"v":0.36},{"t":10.2,"v":0.36},{"t":10.35,"v":0.12},{"t":15.45,"v":0.12},{"t":15.6,"v":0.42},{"t":19.5,"v":0.42}]}]}'></audio>
+
+      <!-- Efectos de sonido (Openverse CC0 / CC BY via HyperFrames) -->
+      <audio id="s-pajaros" class="clip" src="assets/sfx/n/pajaros.wav" data-start="0" data-duration="3.25" data-track-index="4" data-volume="0.22"></audio>
+      <audio id="s-pajaros2" class="clip" src="assets/sfx/n/pajaros.wav" data-start="10.6" data-duration="3.25" data-track-index="4" data-volume="0.16"></audio>
+      <audio id="s-pasos" class="clip" src="assets/sfx/n/pasos.wav" data-start="0" data-duration="2.1" data-track-index="5" data-volume="0.4"></audio>
+      <audio id="s-pasos2" class="clip" src="assets/sfx/n/pasos.wav" data-start="2.1" data-duration="1.4" data-track-index="5" data-volume="0.35" data-fade-out="0.3"></audio>
+      <audio id="s-pop" class="clip" src="assets/sfx/n/pop.wav" data-start="0.22" data-duration="0.20" data-track-index="6" data-volume="0.7"></audio>
+      <audio id="s-aparece1" class="clip" src="assets/sfx/n/aparece.wav" data-start="3.43" data-duration="1.0" data-track-index="6" data-volume="0.55"></audio>
+      <audio id="s-ding1" class="clip" src="assets/sfx/n/ding.wav" data-start="3.47" data-duration="0.85" data-track-index="7" data-volume="0.28" data-fade-out="0.4"></audio>
+      <audio id="s-aparece2" class="clip" src="assets/sfx/n/aparece.wav" data-start="4.43" data-duration="1.0" data-track-index="6" data-volume="0.55"></audio>
+      <audio id="s-ding2" class="clip" src="assets/sfx/n/ding.wav" data-start="4.45" data-duration="0.9" data-track-index="7" data-volume="0.28" data-fade-out="0.4"></audio>
+      <audio id="s-whoosh" class="clip" src="assets/sfx/n/whoosh.wav" data-start="8.78" data-duration="1.0" data-track-index="6" data-volume="0.5" data-fade-out="0.3"></audio>
+      <audio id="s-corre" class="clip" src="assets/sfx/n/corre.wav" data-start="8.85" data-duration="0.95" data-track-index="5" data-volume="0.45" data-fade-out="0.2"></audio>
+      <audio id="s-choque" class="clip" src="assets/sfx/n/choque.wav" data-start="9.85" data-media-start="0.4" data-duration="0.6" data-track-index="7" data-volume="1"></audio>
+      <audio id="s-brillo" class="clip" src="assets/sfx/n/brillo_c.wav" data-start="9.88" data-duration="1.8" data-track-index="6" data-volume="0.35" data-fade-out="0.6"></audio>
+      <audio id="s-corneta" class="clip" src="assets/sfx/n/corneta.wav" data-start="15.48" data-duration="2.11" data-track-index="6" data-volume="0.45"></audio>
+      <audio id="s-ovacion" class="clip" src="assets/sfx/n/ovacion.wav" data-start="15.55" data-duration="3.81" data-track-index="7" data-volume="0.5" data-fade-out="0.8"></audio>
+      <audio id="s-risas" class="clip" src="assets/sfx/n/risas.wav" data-start="15.9" data-media-start="0.25" data-duration="3.4" data-track-index="5" data-volume="0.22" data-fade-out="0.8"></audio>
+      <audio id="s-boing1" class="clip" src="assets/sfx/n/boing.wav" data-start="16.2" data-duration="0.77" data-track-index="8" data-volume="0.5"></audio>
+      <audio id="s-boing2" class="clip" src="assets/sfx/n/boing.wav" data-start="17.1" data-duration="0.77" data-track-index="8" data-volume="0.45"></audio>
+      <audio id="s-brillo2" class="clip" src="assets/sfx/n/brillo_c.wav" data-start="17.95" data-duration="1.5" data-track-index="8" data-volume="0.28" data-fade-out="0.6"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

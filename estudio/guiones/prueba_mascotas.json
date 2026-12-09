@@ -1,0 +1,4 @@
+{"titulo": "PRUEBA MASCOTAS", "slug": "prueba_mascotas", "escenario": "patio", "hora": "dia",
+ "reparto": ["michi", "copito", "lalo", "tula"],
+ "beats": [{"accion": "entran"}, {"accion": "sonido", "quien": "lalo"}, {"accion": "salta", "quien": "copito"},
+           {"accion": "reacciona", "quien": "michi", "emocion": "risa"}, {"accion": "celebran"}, {"accion": "se_van"}]}
